@@ -1,201 +1,120 @@
-<div align="center">
+# ZenthCloud CLI
 
-# 🚀 Etheria Times CLI
+[![npm](https://img.shields.io/npm/v/cf.svg)](https://www.npmjs.com/package/cf)
+[![Node.js](https://img.shields.io/badge/Node.js-supported%20majors-339933?logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-native-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](https://github.com/etheriatimes/etheriatimes/blob/main/LICENSE) [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/) [![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/) [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+> The agentic CLI for the entire Zenthcloud API.
 
-**✨ Modern CLI for Etheria Times - Article Management & Publishing**
+**`cf`** is a command-line interface built for the next generation of software development. It exposes the whole Zenthcloud API through commands that both humans and agents can discover, drive and script.
 
-A powerful command-line interface for creating, previewing, and publishing articles on the Etheria Times platform.
+**Perfect for:** developers working from a terminal, coding agents that need a predictable JSON interface, and teams that want one CLI for the whole platform.
 
-[🚀 Quick Start](#-quick-start) • [📋 Commands](#-commands) • [🛠️ Tech Stack](#️-tech-stack) • [📁 Architecture](#-architecture) • [🤝 Contributing](#-contributing)
+## Contents
 
-</div>
+- [ZenthCloud CLI](#zenthcloud-cli)
+  - [Contents](#contents)
+  - [Why ZenthCloud CLI matters](#why-zenthcloud-cli-matters)
+  - [What you can do](#what-you-can-do)
+  - [Quick start](#quick-start)
+  - [How ZenthCloud CLI is built](#how-zenthcloud-cli-is-built)
+  - [Development](#development)
+  - [FAQ](#faq)
+  - [Related resources](#related-resources)
+  - [Contributing](#contributing)
+  - [Security](#security)
+  - [License](#license)
+  - [Note](#note)
 
----
+## Why ZenthCloud CLI matters
 
-## 🌟 What is Etheria Times CLI?
+🎯 **Built for agents** — Agents can find the command they need to do anything they want with bespoke search and steering.
 
-**Etheria Times CLI** is a modern command-line tool designed to streamline article management for the Etheria Times platform. It provides a complete workflow for creating, previewing, and publishing content directly from your terminal.
+🚀 **JSON first** — JSON is the default interface, pretty printed for humans and condensed for agents for maximum context savings.
 
-### 🎯 Key Features
+📦 **TypeScript configuration** — `zenthcloud.config.ts` is the new configuration format for the whole of Zenthcloud, starting with Workers, bringing the safety and accuracy of TypeScript to you and your agent's language server protocol (LSP).
 
-- **📝 Article Management** - Create and manage articles with ease
-- **👁️ Live Preview** - Preview articles before publishing
-- **⚙️ Configuration Management** - Configure API endpoints and settings
-- **🔗 API Integration** - Seamless integration with Etheria Times backend
-- **🎨 Rich Editor Support** - Built-in editor utilities for content creation
-- **🚀 TypeScript Native** - Built with TypeScript for type safety
+🧩 **Vite becomes default** — Vite brings the best local development server and a plugin suite for developers and framework authors.
 
----
+## What you can do
 
-## 🚀 Quick Start
+- Discover commands with search and steering designed for agents.
+- Work with JSON output that is readable for humans and compact for models.
+- Configure Zenthcloud projects with `zenthcloud.config.ts`.
+- Use Vite as the default local development server.
+- Drive the same API from a terminal or from an agent without bespoke glue.
 
-### 📋 Prerequisites
+## Quick start
 
-- **Node.js** 18.0.0 or higher
-- **pnpm** 9.0.0 or higher (recommended)
-
-### 🔧 Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/etheriatimes/etheriatimes.git
-cd etheriatimes
-
-# Install dependencies
-cd package/cli
-pnpm install
-
-# Build the CLI
-pnpm build
-
-# Link globally (optional)
-pnpm link
-```
-
-### 💡 Usage
+Install the open beta globally and run it from anywhere:
 
 ```bash
-# After linking
-etheriatimes --help
-
-# Or directly with pnpm
-pnpm exec etheriatimes --help
+npm i -g cf
 ```
 
----
+`cf` supports the latest minor release of each supported Node.js major version. See [package.json](package.json) for the supported versions.
 
-## 📋 Commands
+## How ZenthCloud CLI is built
 
-### 📝 Article Commands
+The CLI is a TypeScript package with a lazy command registry. Commands are either hand-written or generated from the OpenAPI specification through Forge.
+
+| Area | Location | Role |
+| --- | --- | --- |
+| CLI entry and request runtime | `packages/cli/src/index.ts`, `src/api/`, `src/lib/` | Startup, API requests and shared helpers |
+| Hand-written commands | `packages/cli/src/commands/` | Commands that need bespoke behaviour |
+| Generated commands | `packages/cli/src/commands/_generated/` | Commands generated from OpenAPI |
+| Generator plugin | `packages/cli/generator/` | Forge plugin and OpenAPI preparation |
+| Tests | `packages/cli/src/__tests__/` | Unit and command tests |
+
+Generated output is never edited by hand. Run `pnpm generate` to rebuild it from the pinned OpenAPI document and Forge plugin.
+
+## Development
 
 ```bash
-# Create a new article
-etheriatimes article create
-
-# Preview an article
-etheriatimes article preview
-
-# List articles
-etheriatimes article list
+pnpm install           # install pinned dependencies
+pnpm generate          # pinned OpenAPI + Forge plugin → tracked commands
+pnpm build             # generation + packaging → dist/
+pnpm dev               # source entry; no generation or bundling
+pnpm check             # generation + builds + type checks + lint/format
+pnpm --filter cf test  # run the CLI test suite
 ```
 
-### ⚙️ Configuration Commands
+See the repository [AGENTS.md](AGENTS.md) and [architecture reference](docs/architecture.md) for the full command, generator and publishing conventions.
 
-```bash
-# View current configuration
-etheriatimes config show
+## FAQ
 
-# Set API endpoint
-etheriatimes config set api-url <url>
+### Which Node.js versions are supported?
 
-# Set API key
-etheriatimes config set api-key <key>
-```
+`cf` supports the latest minor release of each supported Node.js major version. See [package.json](package.json).
 
-### 📖 Help
+### Is the CLI tied to Workers?
 
-```bash
-# Get help for any command
-etheriatimes --help
-etheriatimes article --help
-etheriatimes config --help
-```
+No. `cf` covers the entire Zenthcloud API. Workers workflows are one part of it, alongside the rest of the platform.
 
----
+### How do I find the right command?
 
-## 🛠️ Tech Stack
+Use the CLI's search and steering, then inspect a command with `--help` or `cf schema <command>` before running it.
 
-```
-TypeScript 5 + Node.js
-├── 📦 Commander.js (CLI Framework)
-├── 🔐 Type Safety (TypeScript Strict Mode)
-├── 🔄 ESM Modules (Modern JavaScript)
-└── 🎨 Inquirer (Interactive prompts)
-```
+## Related resources
 
----
+- Package: [`packages/cli`](packages/cli)
+- Architecture: [docs/architecture.md](docs/architecture.md)
+- Design history: [docs/design-history.md](docs/design-history.md)
+- Forge: [`packages/forge`](../forge)
+- ZenthCloud repository: [github.com/skygenesisenterprise/zenthcloud](https://github.com/skygenesisenterprise/zenthcloud)
 
-## 📁 Architecture
+## Contributing
 
-```
-package/cli/
-├── src/
-│   ├── commands/
-│   │   ├── article.ts    # Article management commands
-│   │   └── config.ts     # Configuration commands
-│   ├── utils/
-│   │   ├── api.ts        # API client utilities
-│   │   ├── config.ts     # Configuration management
-│   │   ├── editor.ts     # Editor utilities
-│   │   └── preview.ts    # Preview utilities
-│   └── index.ts          # CLI entry point
-├── dist/                 # Compiled JavaScript
-├── package.json
-└── tsconfig.json
-```
+Contributions and suggestions are welcome. Read the repository [contribution guide](https://github.com/skygenesisenterprise/zenthcloud) before participating, and run the full `pnpm check` before pushing.
 
----
+## Security
 
-## 🔐 Configuration
+Do not report security vulnerabilities in public issues. Follow the private reporting instructions in the repository [`SECURITY.md`](https://github.com/skygenesisenterprise/zenthcloud).
 
-The CLI uses a configuration file to store API settings. You can configure:
+## License
 
-- **API URL** - The backend API endpoint
-- **API Key** - Your authentication key
-- **Editor** - Preferred editor for content creation
+See the repository [LICENSE](https://github.com/skygenesisenterprise/zenthcloud) for licensing terms.
 
-Configuration is stored in `~/.etheriatimes/config.json`.
+## Note
 
----
-
-## 🏆 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-```
-MIT License
-
-Copyright (c) 2025 The Etheria Times
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-```
-
----
-
-## 🙏 Acknowledgments
-
-- **Next.js Team** - Excellent React framework
-- **React Team** - Modern UI library
-- **Prisma Team** - Modern database toolkit
-- **Tailwind CSS Team** - Utility-first CSS framework
-- **shadcn/ui** - Beautiful component library
-- **pnpm** - Fast, disk space efficient package manager
-- **Open Source Community** - Tools, libraries, and inspiration
-
----
-
-<div align="center">
-
-### 🗞️ **Join Us in Building the Future of Digital News!**
-
-[⭐ Star This Repo](https://github.com/etheriatimes/etheriatimes) • [🐛 Report Issues](https://github.com/etheriatimes/etheriatimes/issues) • [💡 Start a Discussion](https://github.com/etheriatimes/etheriatimes/discussions)
-
----
-
-**🗞️ The Etheria Times - Your Trusted Daily News Source**
-
-**Made with ❤️ by [The Etheria Times](https://etheriatimes.com) team**
-
-_Building a modern multi-language news platform with Next.js, React, and PostgreSQL_
-
-</div>
+`cf` is an open-source project maintained by [Sky Genesis Enterprise](https://skygenesisenterprise.com). Links to external services are provided for convenience and do not imply endorsement.
