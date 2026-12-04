@@ -1,26 +1,26 @@
 {
-	"name": "@zenthcloud/web",
+	"name": "@etheriatimes/web",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/skygenesisenterprise/zenthcloud.git"
+		"url": "git+https://github.com/skygenesisenterprise/etheriatimes.git"
 	},
-	"homepage": "https://github.com/skygenesisenterprise/zenthcloud",
+	"homepage": "https://github.com/skygenesisenterprise/etheriatimes",
 	"bugs": {
-		"url": "https://github.com/skygenesisenterprise/zenthcloud/issues"
+		"url": "https://github.com/skygenesisenterprise/etheriatimes/issues"
 	},
 	"private": true,
 	"scripts": {
-		"docs:dev": "pnpm --filter=@zenthcloud/docs run dev",
-		"docs:build": "pnpm --filter=@zenthcloud/docs run build",
-		"docs:typecheck": "pnpm --filter=@zenthcloud/docs run typecheck",
-		"website:dev": "pnpm --filter=@zenthcloud/website run dev",
-		"website:build": "pnpm --filter=@zenthcloud/website run build",
-		"website:typecheck": "pnpm --filter=@zenthcloud/website run typecheck",
-		"support:build": "pnpm --filter=@zenthcloud/support run build",
-		"support:typecheck": "pnpm --filter=@zenthcloud/support run typecheck",
-		"typecheck": "pnpm --filter=@zenthcloud/website --filter=@zenthcloud/docs run typecheck",
+		"docs:dev": "pnpm --filter=@etheriatimes/docs run dev",
+		"docs:build": "pnpm --filter=@etheriatimes/docs run build",
+		"docs:typecheck": "pnpm --filter=@etheriatimes/docs run typecheck",
+		"website:dev": "pnpm --filter=@etheriatimes/website run dev",
+		"website:build": "pnpm --filter=@etheriatimes/website run build",
+		"website:typecheck": "pnpm --filter=@etheriatimes/website run typecheck",
+		"support:build": "pnpm --filter=@etheriatimes/support run build",
+		"support:typecheck": "pnpm --filter=@etheriatimes/support run typecheck",
+		"typecheck": "pnpm --filter=@etheriatimes/website --filter=@etheriatimes/docs run typecheck",
 		"format": "prettier --write \"**/*.{ts,tsx,md}\"",
-		"build": "pnpm --filter=@zenthcloud/website --filter=@zenthcloud/docs run build",
+		"build": "pnpm --filter=@etheriatimes/website --filter=@etheriatimes/docs run build",
 		"format-and-lint": "biome check .",
 		"check": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true",
 		"format-and-lint:fix": "biome check . --write"

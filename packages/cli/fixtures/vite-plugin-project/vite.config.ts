@@ -1,9 +1,9 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { etheriatimes } from "@etheriatimes/vite-plugin";
 import { defineConfig } from "vite";
 
 export default defineConfig({
 	plugins: [
-		zenthcloud({
+		etheriatimes({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

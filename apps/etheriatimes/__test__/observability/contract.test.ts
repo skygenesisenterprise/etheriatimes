@@ -3,11 +3,11 @@ import {
 	isAllowedObservabilityLabelKey,
 	isFreshSample,
 	toObservabilityLabels,
-} from "@zenthcloud/server/services/observability/types";
+} from "@etheriatimes/server/services/observability/types";
 import {
 	ObservabilityBackendError,
 	validateObservabilityBackendUrl,
-} from "@zenthcloud/server/services/observability/backend-validation";
+} from "@etheriatimes/server/services/observability/backend-validation";
 
 describe("observability labels", () => {
 	it("maps resource refs to mastered label keys only", () => {
@@ -19,15 +19,15 @@ describe("observability labels", () => {
 				serviceType: "application",
 			}),
 		).toEqual({
-			zenthcloudorg_id: "org_1",
-			zenthcloudserver_id: "srv_1",
-			zenthcloudservice_id: "svc_1",
-			zenthcloudservice_type: "application",
+			etheriatimesorg_id: "org_1",
+			etheriatimesserver_id: "srv_1",
+			etheriatimesservice_id: "svc_1",
+			etheriatimesservice_type: "application",
 		});
 	});
 
 	it("rejects secret and unbounded label keys", () => {
-		expect(isAllowedObservabilityLabelKey("zenthcloudserver_id")).toBe(true);
+		expect(isAllowedObservabilityLabelKey("etheriatimesserver_id")).toBe(true);
 		expect(isAllowedObservabilityLabelKey("token")).toBe(false);
 		expect(isAllowedObservabilityLabelKey("password")).toBe(false);
 		expect(isAllowedObservabilityLabelKey("user_agent")).toBe(false);

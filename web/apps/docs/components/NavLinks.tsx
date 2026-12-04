@@ -20,22 +20,22 @@ export function NavLinks() {
 	const links = [
 		{
 			text: "Login",
-			url: "https://dash.zenthcloud.com/",
+			url: "https://dash.etheriatimes.com/",
 			icon: LogIn,
 		},
 		{
 			text: "Sign Up",
-			url: "https://dash.zenthcloud.com/register",
+			url: "https://dash.etheriatimes.com/register",
 			icon: UserPlus,
 		},
 		{
 			text: "Website",
-			url: "https://zenthcloud.com",
+			url: "https://etheriatimes.com",
 			icon: Globe,
 		},
 		{
 			text: "Templates",
-			url: "https://templates.zenthcloud.com",
+			url: "https://templates.etheriatimes.com",
 			icon: LayoutGrid,
 		},
 		{
@@ -60,12 +60,12 @@ export function NavLinks() {
 		},
 		{
 			text: "Github",
-			url: "https://github.com/skygenesisenterprise/zenthcloud",
+			url: "https://github.com/skygenesisenterprise/etheriatimes",
 			icon: Github,
 		},
 		{
 			text: "Blog",
-			url: "https://zenthcloud.com/blog",
+			url: "https://etheriatimes.com/blog",
 			icon: Rss,
 		},
 	];

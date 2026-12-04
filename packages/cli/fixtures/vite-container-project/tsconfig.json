@@ -3,9 +3,9 @@
 		"target": "esnext",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"types": ["@zenthcloud/workers-types"],
+		"types": ["@etheriatimes/workers-types"],
 		"strict": true,
 		"skipLibCheck": true
 	},
-	"include": ["src", "zenthcloud.config.ts", "vite.config.ts"]
+	"include": ["src", "etheriatimes.config.ts", "vite.config.ts"]
 }

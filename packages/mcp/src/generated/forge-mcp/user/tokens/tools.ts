@@ -114,7 +114,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.create"
+            "com.etheriatimes.api.token.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -205,7 +205,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.delete"
+            "com.etheriatimes.api.token.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -296,7 +296,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.read"
+            "com.etheriatimes.api.token.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -419,7 +419,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.list"
+            "com.etheriatimes.api.token.list"
           ]
         },
         "x-cfPlanAvailability": {
@@ -511,7 +511,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.update"
+            "com.etheriatimes.api.token.update"
           ]
         },
         "x-cfPlanAvailability": {
@@ -619,7 +619,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.token.update"
+            "com.etheriatimes.api.token.update"
           ]
         },
         "x-cfPlanAvailability": {

@@ -23,15 +23,15 @@ import {
 	stopService,
 	stopServiceRemote,
 	updatePostgresById,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import {
 	addNewService,
 	checkServiceAccess,
 	checkServicePermissionAndAccess,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
-import { assertServiceMoveAllowed } from "@zenthcloud/server/services/service-move";
+} from "@etheriatimes/server/services/permission";
+import { assertServiceMoveAllowed } from "@etheriatimes/server/services/service-move";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";

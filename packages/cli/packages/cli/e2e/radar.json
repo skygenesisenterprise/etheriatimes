@@ -1816,7 +1816,7 @@
     },
     {
       "command": "cf radar search global",
-      "args": ["--query", "zenthcloud"],
+      "args": ["--query", "etheriatimes"],
       "env": {
         "scope": "global"
       }

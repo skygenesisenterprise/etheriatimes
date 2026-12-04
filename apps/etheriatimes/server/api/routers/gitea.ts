@@ -10,8 +10,8 @@ import {
 	testGiteaConnection,
 	updateGitea,
 	updateGitProvider,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

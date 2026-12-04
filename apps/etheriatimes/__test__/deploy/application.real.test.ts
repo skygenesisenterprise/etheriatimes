@@ -1,15 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import type { ApplicationNested } from "@zenthcloud/server";
-import { paths } from "@zenthcloud/server/constants";
-import { execAsync } from "@zenthcloud/server/utils/process/execAsync";
+import type { ApplicationNested } from "@etheriatimes/server";
+import { paths } from "@etheriatimes/server/constants";
+import { execAsync } from "@etheriatimes/server/utils/process/execAsync";
 import { format } from "date-fns";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const REAL_TEST_TIMEOUT = 180000; // 3 minutes
 
 // Mock ONLY database and notifications
-vi.mock("@zenthcloud/server/db", () => {
+vi.mock("@etheriatimes/server/db", () => {
 	const createChainableMock = (): any => {
 		const chain: any = {
 			set: vi.fn(() => chain),
@@ -45,10 +45,10 @@ vi.mock("@zenthcloud/server/db", () => {
 	};
 });
 
-vi.mock("@zenthcloud/server/services/application", async () => {
+vi.mock("@etheriatimes/server/services/application", async () => {
 	const actual = await vi.importActual<
-		typeof import("@zenthcloud/server/services/application")
-	>("@zenthcloud/server/services/application");
+		typeof import("@etheriatimes/server/services/application")
+	>("@etheriatimes/server/services/application");
 	return {
 		...actual,
 		findApplicationById: vi.fn(),
@@ -56,25 +56,25 @@ vi.mock("@zenthcloud/server/services/application", async () => {
 	};
 });
 
-vi.mock("@zenthcloud/server/services/admin", () => ({
-	getZenthcloudUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
+vi.mock("@etheriatimes/server/services/admin", () => ({
+	getEtheriatimesUrl: vi.fn().mockResolvedValue("http://localhost:3000"),
 }));
 
-vi.mock("@zenthcloud/server/services/deployment", () => ({
+vi.mock("@etheriatimes/server/services/deployment", () => ({
 	createDeployment: vi.fn(),
 	updateDeploymentStatus: vi.fn(),
 	updateDeployment: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/utils/notifications/build-success", () => ({
+vi.mock("@etheriatimes/server/utils/notifications/build-success", () => ({
 	sendBuildSuccessNotifications: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/utils/notifications/build-error", () => ({
+vi.mock("@etheriatimes/server/utils/notifications/build-error", () => ({
 	sendBuildErrorNotifications: vi.fn(),
 }));
 
-vi.mock("@zenthcloud/server/services/rollbacks", () => ({
+vi.mock("@etheriatimes/server/services/rollbacks", () => ({
 	createRollback: vi.fn(),
 }));
 
@@ -84,11 +84,11 @@ vi.mock("@zenthcloud/server/services/rollbacks", () => ({
 // - getBuildCommand
 // - mechanizeDockerContainer (requires Docker Swarm)
 
-import { db } from "@zenthcloud/server/db";
-import * as adminService from "@zenthcloud/server/services/admin";
-import * as applicationService from "@zenthcloud/server/services/application";
-import { deployApplication } from "@zenthcloud/server/services/application";
-import * as deploymentService from "@zenthcloud/server/services/deployment";
+import { db } from "@etheriatimes/server/db";
+import * as adminService from "@etheriatimes/server/services/admin";
+import * as applicationService from "@etheriatimes/server/services/application";
+import { deployApplication } from "@etheriatimes/server/services/application";
+import * as deploymentService from "@etheriatimes/server/services/deployment";
 
 const createMockApplication = (
 	overrides: Partial<ApplicationNested> = {},
@@ -98,7 +98,7 @@ const createMockApplication = (
 		name: "Real Test App",
 		appName: `real-test-${Date.now()}`,
 		sourceType: "git" as const,
-		customGitUrl: "https://github.com/skygenesisenterprise/zenthcloud.git",
+		customGitUrl: "https://github.com/skygenesisenterprise/etheriatimes.git",
 		customGitBranch: "main",
 		customGitSSHKeyId: null,
 		customGitBuildPath: "/astro",
@@ -192,7 +192,7 @@ describe(
 			vi.mocked(applicationService.findApplicationById).mockResolvedValue(
 				mockApp as any,
 			);
-			vi.mocked(adminService.getZenthcloudUrl).mockResolvedValue(
+			vi.mocked(adminService.getEtheriatimesUrl).mockResolvedValue(
 				"http://localhost:3000",
 			);
 			vi.mocked(deploymentService.createDeployment).mockResolvedValue(

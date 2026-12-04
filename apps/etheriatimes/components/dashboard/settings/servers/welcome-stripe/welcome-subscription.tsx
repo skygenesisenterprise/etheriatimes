@@ -56,7 +56,7 @@ const WelcomeIntro = ({ onNext }: { onNext: () => void }) => (
 				Welcome
 			</span>
 			<h1 className="text-xl font-semibold tracking-tight">
-				Welcome to Notploy Cloud
+				Welcome to Etheriatimes Cloud
 			</h1>
 			<p className="text-muted-foreground leading-relaxed">
 				Thanks for subscribing — you're all set up. Next, connect a server so
@@ -125,7 +125,7 @@ const CompleteIntro = ({ onFinish }: { onFinish: () => void }) => {
 					Go to dashboard
 				</Button>
 				<Link
-					href="https://zenthcloud.com/invite/GUkDugVh34"
+					href="https://etheriatimes.com/invite/GUkDugVh34"
 					target="_blank"
 					className="text-sm text-muted-foreground hover:text-foreground transition-colors"
 				>

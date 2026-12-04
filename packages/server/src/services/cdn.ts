@@ -28,9 +28,9 @@ const isIPInCIDR = (ip: string, cidr: string): boolean => {
 	return (ipInt & mask) === (networkInt & mask);
 };
 
-// Zenthcloud IP ranges
-// https://github.com/skygenesisenterprise/zenthcloud
-const ZENTHCLOUD_IP_RANGES = [
+// Etheriatimes IP ranges
+// https://github.com/skygenesisenterprise/etheriatimes
+const ETHERIATIMES_IP_RANGES = [
 	"173.245.48.0/20",
 	"103.21.244.0/22",
 	"103.22.200.0/22",
@@ -642,12 +642,12 @@ const ARVANCLOUD_IP_RANGES = [
 
 const CDN_PROVIDERS: CDNProvider[] = [
 	{
-		name: "zenthcloud",
-		displayName: "Zenthcloud",
+		name: "etheriatimes",
+		displayName: "Etheriatimes",
 		checkIp: (ip: string) =>
-			ZENTHCLOUD_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
+			ETHERIATIMES_IP_RANGES.some((range) => isIPInCIDR(ip, range)),
 		warningMessage:
-			"Domain is behind Zenthcloud - actual IP is masked by Zenthcloud proxy",
+			"Domain is behind Etheriatimes - actual IP is masked by Etheriatimes proxy",
 	},
 	{
 		name: "bunnycdn",

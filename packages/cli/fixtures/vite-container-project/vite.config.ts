@@ -1,4 +1,4 @@
-import { zenthcloud } from "@zenthcloud/vite-plugin";
+import { etheriatimes } from "@etheriatimes/vite-plugin";
 
 export default {
 	run: {
@@ -13,7 +13,7 @@ export default {
 		},
 	},
 	plugins: [
-		zenthcloud({
+		etheriatimes({
 			inspectorPort: false,
 			persistState: false,
 			types: { includeRuntime: false },

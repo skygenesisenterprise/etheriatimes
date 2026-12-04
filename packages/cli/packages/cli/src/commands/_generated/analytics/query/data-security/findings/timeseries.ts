@@ -70,7 +70,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf analytics query data-security findings timeseries",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/analytics/query/data-security/findings/timeseries`,
+						url: `https://github.com/skygenesisenterprise/etheriatimes${__cfDryRunAccountId ?? "<account-id>"}/analytics/query/data-security/findings/timeseries`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

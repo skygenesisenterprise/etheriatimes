@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Etheriatimes account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -66,9 +66,9 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/warp_connector/${"tunnel_id"}/token`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connector: zenthcloudd Write",
-          "Zenthcloud Tunnel Write"
+          "Etheriatimes One Connectors Write",
+          "Etheriatimes One Connector: etheriatimesd Write",
+          "Etheriatimes Tunnel Write"
         ]
       },
       responses: {

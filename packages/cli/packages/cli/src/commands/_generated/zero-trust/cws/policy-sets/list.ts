@@ -85,7 +85,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf zero-trust cws policy-sets list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/cws/policy-sets`,
+						url: `https://github.com/skygenesisenterprise/etheriatimes${__cfDryRunAccountId ?? "<account-id>"}/cws/policy-sets`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

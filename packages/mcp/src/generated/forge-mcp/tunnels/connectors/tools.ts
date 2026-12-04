@@ -18,8 +18,8 @@ import { tunnel_tunnel_client_response } from "./outputs.js";
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_connectors_get",
-    title: "Get Zenthcloud Tunnel connector",
-    description: "Retrieves a connector and its connection details for a Zenthcloud Tunnel, including its zenthcloudd version, architecture, and connected Zenthcloud locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connectors/{connector_id}",
+    title: "Get Etheriatimes Tunnel connector",
+    description: "Retrieves a connector and its connection details for a Etheriatimes Tunnel, including its etheriatimesd version, architecture, and connected Etheriatimes locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connectors/{connector_id}",
     inputSchema: {
       type: "object",
       properties: {
@@ -27,11 +27,11 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Etheriatimes account ID",
               "type": "string"
             },
             "connector_id": {
-              "description": "UUID of the Zenthcloud Tunnel connector.",
+              "description": "UUID of the Etheriatimes Tunnel connector.",
               "format": "uuid",
               "type": "string"
             },
@@ -71,7 +71,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get Zenthcloud Tunnel connector"
+      "title": "Get Etheriatimes Tunnel connector"
     },
     [OPERATION]: {
       method: "GET",
@@ -79,12 +79,12 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/connectors/${"connector_id"}`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connectors Read",
-          "Zenthcloud One Connector: zenthcloudd Write",
-          "Zenthcloud One Connector: zenthcloudd Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "Etheriatimes One Connectors Write",
+          "Etheriatimes One Connectors Read",
+          "Etheriatimes One Connector: etheriatimesd Write",
+          "Etheriatimes One Connector: etheriatimesd Read",
+          "Etheriatimes Tunnel Write",
+          "Etheriatimes Tunnel Read"
         ]
       },
       responses: {

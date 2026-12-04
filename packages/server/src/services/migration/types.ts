@@ -15,9 +15,9 @@
  * - every significant operation is auditable without sensitive data.
  */
 
-export type MigrationDirection = "dokploy-to-zenthcloud" | "zenthcloud-to-dokploy";
+export type MigrationDirection = "dokploy-to-etheriatimes" | "etheriatimes-to-dokploy";
 
-export type InstallationProduct = "dokploy" | "zenthcloud" | "unknown";
+export type InstallationProduct = "dokploy" | "etheriatimes" | "unknown";
 
 export type InstallationType = "swarm" | "compose" | "docker" | "unknown";
 

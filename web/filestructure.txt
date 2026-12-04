@@ -179,7 +179,7 @@
                         |-- actions.mdx
                         |-- aws-s3.mdx
                         |-- backblaze-b2.mdx
-                        |-- zenthcloud-r2.mdx
+                        |-- etheriatimes-r2.mdx
                     |-- (Users)
                         |-- permissions.mdx
                     |-- (examples)
@@ -238,7 +238,7 @@
                         |-- index.mdx
                         |-- utilities.mdx
                     |-- domains
-                        |-- zenthcloud.mdx
+                        |-- etheriatimes.mdx
                         |-- generated.mdx
                         |-- index.mdx
                         |-- others.mdx
@@ -289,8 +289,8 @@
                 |-- cli
                     |-- token.png
                 |-- diagram.png
-                |-- zenthcloud-ssh-compose.png
-                |-- zenthcloud-ssh-key.png
+                |-- etheriatimes-ssh-compose.png
+                |-- etheriatimes-ssh-key.png
                 |-- favicon.png
                 |-- file-mount-configuration.webp
                 |-- file-mount.png
@@ -328,7 +328,7 @@
                     |-- setup.png
                     |-- shared-variables.png
                     |-- web-domain-setup
-                        |-- zenthcloud-setup.png
+                        |-- etheriatimes-setup.png
                         |-- domain-setup.png
                 |-- multi-server-add-app.png
                 |-- multi-server-add-server.png

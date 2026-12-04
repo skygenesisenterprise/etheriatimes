@@ -28,7 +28,7 @@ const mockMemberData = (
 let memberToReturn: ReturnType<typeof mockMemberData> =
 	mockMemberData("member");
 
-vi.mock("@zenthcloud/server/db", () => ({
+vi.mock("@etheriatimes/server/db", () => ({
 	db: {
 		query: {
 			member: {
@@ -44,9 +44,9 @@ vi.mock("@zenthcloud/server/db", () => ({
 }));
 
 const { resolvePermissions } = await import(
-	"@zenthcloud/server/services/permission"
+	"@etheriatimes/server/services/permission"
 );
-const { statements } = await import("@zenthcloud/server/lib/access-control");
+const { statements } = await import("@etheriatimes/server/lib/access-control");
 
 const ctx = {
 	user: { id: "user-1" },

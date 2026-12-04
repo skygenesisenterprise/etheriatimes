@@ -1,4 +1,4 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@etheriatimes/server/db";
 import {
 	libsql,
 	mariadb,
@@ -6,13 +6,13 @@ import {
 	mysql,
 	postgres,
 	redis,
-} from "@zenthcloud/server/db/schema";
-import { deployLibsql } from "@zenthcloud/server/services/libsql";
-import { deployMariadb } from "@zenthcloud/server/services/mariadb";
-import { deployMongo } from "@zenthcloud/server/services/mongo";
-import { deployMySql } from "@zenthcloud/server/services/mysql";
-import { deployPostgres } from "@zenthcloud/server/services/postgres";
-import { deployRedis } from "@zenthcloud/server/services/redis";
+} from "@etheriatimes/server/db/schema";
+import { deployLibsql } from "@etheriatimes/server/services/libsql";
+import { deployMariadb } from "@etheriatimes/server/services/mariadb";
+import { deployMongo } from "@etheriatimes/server/services/mongo";
+import { deployMySql } from "@etheriatimes/server/services/mysql";
+import { deployPostgres } from "@etheriatimes/server/services/postgres";
+import { deployRedis } from "@etheriatimes/server/services/redis";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";
 import { removeService } from "../docker/utils";

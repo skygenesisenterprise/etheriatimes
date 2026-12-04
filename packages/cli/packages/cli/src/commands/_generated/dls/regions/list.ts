@@ -66,7 +66,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf dls regions list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/dls/regions`,
+						url: `https://github.com/skygenesisenterprise/etheriatimes${__cfDryRunAccountId ?? "<account-id>"}/dls/regions`,
 						pathParams: {},
 						query: queryParams,
 						bodyKind: "none",

@@ -6,7 +6,7 @@ export default [
 		name: "login",
 		fullPath: ["auth", "login"],
 		category: "action",
-		description: "Authenticate with Zenthcloud",
+		description: "Authenticate with Etheriatimes",
 		usage: "cf auth login [options]",
 		arguments: [],
 		options: [

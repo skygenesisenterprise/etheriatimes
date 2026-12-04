@@ -1,12 +1,12 @@
-import type { BackupSchedule } from "@zenthcloud/server/services/backup";
+import type { BackupSchedule } from "@etheriatimes/server/services/backup";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { findEnvironmentById } from "@zenthcloud/server/services/environment";
-import type { Mongo } from "@zenthcloud/server/services/mongo";
-import { findProjectById } from "@zenthcloud/server/services/project";
+} from "@etheriatimes/server/services/deployment";
+import { findDestinationById } from "@etheriatimes/server/services/destination";
+import { findEnvironmentById } from "@etheriatimes/server/services/environment";
+import type { Mongo } from "@etheriatimes/server/services/mongo";
+import { findProjectById } from "@etheriatimes/server/services/project";
 import { sendDatabaseBackupNotifications } from "../notifications/database-backup";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 import { redactBackupError } from "./redact";

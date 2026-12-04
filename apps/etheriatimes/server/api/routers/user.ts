@@ -4,7 +4,7 @@ import {
 	findNotificationById,
 	findOrganizationById,
 	findUserById,
-	getZenthcloudUrl,
+	getEtheriatimesUrl,
 	getUserByToken,
 	getWebServerSettings,
 	IS_CLOUD,
@@ -13,8 +13,8 @@ import {
 	sendEmailNotification,
 	sendResendNotification,
 	updateUser,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import {
 	account,
 	apiAssignPermissions,
@@ -25,11 +25,11 @@ import {
 	member,
 	session,
 	user,
-} from "@zenthcloud/server/db/schema";
+} from "@etheriatimes/server/db/schema";
 import {
 	hasPermission,
 	resolvePermissions,
-} from "@zenthcloud/server/services/permission";
+} from "@etheriatimes/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import * as bcrypt from "bcrypt";
 import { and, asc, desc, eq, gt, ne } from "drizzle-orm";
@@ -813,7 +813,7 @@ export const userRouter = createTRPCRouter({
 			const host =
 				process.env.NODE_ENV === "development"
 					? "http://localhost:3000"
-					: await getZenthcloudUrl();
+					: await getEtheriatimesUrl();
 			const inviteLink = `${host}/invitation?token=${input.invitationId}`;
 
 			const organization = await findOrganizationById(
@@ -823,7 +823,7 @@ export const userRouter = createTRPCRouter({
 			try {
 				const toEmail = currentInvitation?.email || "";
 				const orgName = organization?.name || "organization";
-				const subject = `You've been invited to join ${orgName} on Zenthcloud`;
+				const subject = `You've been invited to join ${orgName} on Etheriatimes`;
 				const html = await renderInvitationEmail({
 					email: toEmail,
 					inviteLink,

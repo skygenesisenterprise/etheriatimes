@@ -62,7 +62,7 @@ export const workloadStatusGroup = ({
 			})),
 			note:
 				note ??
-				"Recorded from the last status Notploy stored for each service; it is not a live uptime probe.",
+				"Recorded from the last status Etheriatimes stored for each service; it is not a live uptime probe.",
 		};
 	}
 

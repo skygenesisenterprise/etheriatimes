@@ -1,0 +1,13 @@
+http:
+  routers:
+    etheriatimes-router-app:
+      rule: Host(`etheriatimes.docker.localhost`) && PathPrefix(`/`)
+      service: etheriatimes-service-app
+      entryPoints:
+        - web
+  services:
+    etheriatimes-service-app:
+      loadBalancer:
+        servers:
+          - url: http://etheriatimes:3000
+        passHostHeader: true

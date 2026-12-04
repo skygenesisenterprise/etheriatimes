@@ -1,16 +1,16 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@etheriatimes/server/db";
 import {
 	type apiCreateRedis,
 	buildAppName,
 	redis,
-} from "@zenthcloud/server/db/schema";
-import { generatePassword } from "@zenthcloud/server/templates";
-import { buildRedis } from "@zenthcloud/server/utils/databases/redis";
+} from "@etheriatimes/server/db/schema";
+import { generatePassword } from "@etheriatimes/server/templates";
+import { buildRedis } from "@etheriatimes/server/utils/databases/redis";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@zenthcloud/server/utils/docker/utils";
-import { execAsyncRemote } from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server/utils/docker/utils";
+import { execAsyncRemote } from "@etheriatimes/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { quote } from "shell-quote";

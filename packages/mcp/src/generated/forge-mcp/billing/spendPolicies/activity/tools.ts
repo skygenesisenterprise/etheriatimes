@@ -29,7 +29,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Identifies the Zenthcloud account (account tag).",
+              "description": "Identifies the Etheriatimes account (account tag).",
               "type": "string"
             }
           },

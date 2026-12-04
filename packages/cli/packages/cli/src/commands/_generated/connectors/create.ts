@@ -89,7 +89,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf connectors create",
 						method: "POST",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${__cfDryRunAccountId ?? "<account-id>"}/magic/connectors`,
+						url: `https://github.com/skygenesisenterprise/etheriatimes${__cfDryRunAccountId ?? "<account-id>"}/magic/connectors`,
 						pathParams: {},
 						bodyKind: "json",
 						body:

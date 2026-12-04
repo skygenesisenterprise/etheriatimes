@@ -1,5 +1,5 @@
-const ONBOARDING_ACTIVE_KEY = "zenthcloud_onboarding_active";
-const ONBOARDING_STATE_KEY = "zenthcloud_onboarding_state";
+const ONBOARDING_ACTIVE_KEY = "etheriatimes_onboarding_active";
+const ONBOARDING_STATE_KEY = "etheriatimes_onboarding_state";
 
 interface OnboardingState {
 	stepId?: string;

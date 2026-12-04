@@ -12,13 +12,13 @@ import {
 	removeForwardAuthProxy,
 	removeForwardAuthSettings,
 	setForwardAuthSettings,
-} from "@zenthcloud/server";
+} from "@etheriatimes/server";
 import {
 	apiDeployForwardAuthOnServer,
 	apiForwardAuthDomainTarget,
 	apiForwardAuthServerTarget,
 	apiSetForwardAuthSettings,
-} from "@zenthcloud/server/db/schema";
+} from "@etheriatimes/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import {
 	createTRPCRouter,

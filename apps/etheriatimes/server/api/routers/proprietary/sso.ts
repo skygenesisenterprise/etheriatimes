@@ -2,21 +2,21 @@ import {
 	getIdentityProviderHealth,
 	listIdentityProviderDescriptors,
 	normalizeTrustedOrigin,
-} from "@zenthcloud/server";
-import { IS_CLOUD } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
-import { ssoProvider, user } from "@zenthcloud/server/db/schema";
-import { ssoProviderBodySchema } from "@zenthcloud/server/db/schema/sso";
+} from "@etheriatimes/server";
+import { IS_CLOUD } from "@etheriatimes/server/constants";
+import { db } from "@etheriatimes/server/db";
+import { ssoProvider, user } from "@etheriatimes/server/db/schema";
+import { ssoProviderBodySchema } from "@etheriatimes/server/db/schema/sso";
 import {
 	getOrganizationOwnerId,
 	requestToHeaders,
-} from "@zenthcloud/server/index";
-import { auth } from "@zenthcloud/server/lib/auth";
-import { invalidateTrustedOriginsCache } from "@zenthcloud/server/services/admin";
+} from "@etheriatimes/server/index";
+import { auth } from "@etheriatimes/server/lib/auth";
+import { invalidateTrustedOriginsCache } from "@etheriatimes/server/services/admin";
 import {
 	getWebServerSettings,
 	updateWebServerSettings,
-} from "@zenthcloud/server/services/web-server-settings";
+} from "@etheriatimes/server/services/web-server-settings";
 import { TRPCError } from "@trpc/server";
 import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { nanoid } from "nanoid";
@@ -114,7 +114,7 @@ function preserveStoredSsoConfig<T>(stored: string | null, updated: T): T {
 export const ssoRouter = createTRPCRouter({
 	/**
 	 * Whether the instance offers SSO sign-in. SSO is available on both
-	 * Zenthcloud Cloud and self-hosted Zenthcloud, so this is always true. Kept as an
+	 * Etheriatimes Cloud and self-hosted Etheriatimes, so this is always true. Kept as an
 	 * endpoint because the public API/SDK/CLI/MCP surface references it.
 	 */
 	showSignInWithSSO: publicProcedure.query(() => true),

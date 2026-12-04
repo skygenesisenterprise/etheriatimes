@@ -1,12 +1,12 @@
-import { findOwner } from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+import { findOwner } from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import {
 	securityKey,
 	securityKeyBackupCode,
 	securityKeyLoginRequest,
 	twoFactor,
 	user,
-} from "@zenthcloud/server/db/schema";
+} from "@etheriatimes/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

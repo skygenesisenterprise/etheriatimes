@@ -1,6 +1,6 @@
-# Notploy Website
+# Etheriatimes Website
 
-The official marketing website for Notploy.
+The official marketing website for Etheriatimes.
 
 ## Development
 

@@ -30,13 +30,13 @@ export const TrialExpiringEmail = ({
 	planName = "Hobby",
 	daysRemaining = 3,
 	endsOn = "2024-01-01",
-	billingUrl = "https://dash.zenthcloud.com/dashboard/settings/billing",
+	billingUrl = "https://dash.etheriatimes.com/dashboard/settings/billing",
 }: TemplateProps) => {
 	const dayLabel = daysRemaining === 1 ? "day" : "days";
 	const previewText =
 		daysRemaining === 1
-			? "Your Zenthcloud trial ends tomorrow"
-			: `Your Zenthcloud trial ends in ${daysRemaining} ${dayLabel}`;
+			? "Your Etheriatimes trial ends tomorrow"
+			: `Your Etheriatimes trial ends in ${daysRemaining} ${dayLabel}`;
 
 	return (
 		<Html>
@@ -47,10 +47,10 @@ export const TrialExpiringEmail = ({
 					<Container className="my-[40px] mx-auto max-w-[520px]">
 						<Section className="bg-[#09090b] rounded-t-xl px-[40px] py-[32px] text-center">
 							<Img
-								src="https://raw.githubusercontent.com/skygenesisenterprise/zenthcloud/refs/heads/master/web/apps/docs/public/logo-zenthcloud-blackpng.png"
+								src="https://raw.githubusercontent.com/skygenesisenterprise/etheriatimes/refs/heads/master/web/apps/docs/public/logo-etheriatimes-blackpng.png"
 								width="190"
 								height="120"
-								alt="Zenthcloud"
+								alt="Etheriatimes"
 								className="my-0 mx-auto"
 							/>
 						</Section>
@@ -115,15 +115,15 @@ export const TrialExpiringEmail = ({
 							<Text className="text-[#a1a1aa] text-[12px] leading-[18px] m-0">
 								This is an automated email from{" "}
 								<Link
-									href="https://zenthcloud.com"
+									href="https://etheriatimes.com"
 									className="text-[#71717a] underline"
 								>
-									Zenthcloud Cloud
+									Etheriatimes Cloud
 								</Link>
 								. If you have any questions about your billing, please contact
 								our{" "}
 								<Link
-									href="https://zenthcloud.com/community"
+									href="https://etheriatimes.com/community"
 									className="text-[#71717a] underline"
 								>
 									support team

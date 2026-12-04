@@ -1,23 +1,17 @@
+# pnpm workspace layout — mirrors the packages that actually exist in this repo.
+#
+#   apps/*                     api, etheriatimes
+#   packages/*                 cli, mcp, server, trpc-openapi
+#   packages/cli/packages/*    cf, @etheriatimes/wrangler-tests
+#   packages/server/src/emails @etheriatimes/emails
+#   web, web/apps/*            @etheriatimes/web, docs, website
+#
+# Fixtures (packages/cli/fixtures/*) and examples
+# (packages/trpc-openapi/examples/*) are intentionally not workspace members.
 packages:
   - apps/*
   - packages/*
-  - '!packages/node'
-  - '!packages/agents'
-  - '!packages/vinext'
-  - '!packages/workers-sdk'
-  - '!packages/capnweb'
-  - '!packages/capnweb/packages/*'
-  - '!packages/cli'
-  - '!packages/cli/packages/*'
-  - '!packages/mcp'
-  - '!packages/workerd'
-  - '!packages/workerd/npm/*'
-  - '!packages/node/packages/react-screenshot-worker'
-  - '!packages/workers-rs'
-  - packages/capnweb/packages/*
   - packages/cli/packages/*
-  - packages/node/packages/*
-  - packages/workerd/npm/*
   - packages/server/src/emails
   - web
   - web/apps/*
@@ -111,11 +105,11 @@ peerDependencyRules:
     - typescript
     - drizzle-kit
 minimumReleaseAgeExclude:
-  - '@zenthcloud/workerd-darwin-64@1.20261109.1'
-  - '@zenthcloud/workerd-darwin-arm64@1.20261109.1'
-  - '@zenthcloud/workerd-linux-64@1.20261109.1'
-  - '@zenthcloud/workerd-linux-arm64@1.20261109.1'
-  - '@zenthcloud/workerd-windows-64@1.20261109.1'
+  - '@etheriatimes/workerd-darwin-64@1.20261109.1'
+  - '@etheriatimes/workerd-darwin-arm64@1.20261109.1'
+  - '@etheriatimes/workerd-linux-64@1.20261109.1'
+  - '@etheriatimes/workerd-linux-arm64@1.20261109.1'
+  - '@etheriatimes/workerd-windows-64@1.20261109.1'
   - '@oxlint/plugins@1.93.0'
   - '@rolldown/binding-android-arm-eabi@1.2.18'
   - '@rolldown/binding-android-arm64@1.2.18'

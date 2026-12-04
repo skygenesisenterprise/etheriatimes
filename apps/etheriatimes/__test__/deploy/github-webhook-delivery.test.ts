@@ -20,7 +20,7 @@ vi.mock("drizzle-orm", () => ({
 	sql: vi.fn(() => "attempts + 1"),
 }));
 
-vi.mock("@zenthcloud/server/db/schema", () => ({
+vi.mock("@etheriatimes/server/db/schema", () => ({
 	githubWebhookDelivery: {
 		githubId: "delivery.githubId",
 		deliveryId: "delivery.deliveryId",
@@ -30,7 +30,7 @@ vi.mock("@zenthcloud/server/db/schema", () => ({
 	},
 }));
 
-vi.mock("@zenthcloud/server/db", () => ({
+vi.mock("@etheriatimes/server/db", () => ({
 	db: {
 		insert: vi.fn(() => ({
 			values: vi.fn(() => ({

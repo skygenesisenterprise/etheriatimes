@@ -113,7 +113,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.zone.email.routing.rule.create"
+            "com.etheriatimes.api.account.zone.email.routing.rule.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -205,7 +205,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.zone.email.routing.rule.delete"
+            "com.etheriatimes.api.account.zone.email.routing.rule.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -297,7 +297,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.zone.email.routing.rule.read"
+            "com.etheriatimes.api.account.zone.email.routing.rule.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -627,7 +627,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.zone.email.routing.rule.update"
+            "com.etheriatimes.api.account.zone.email.routing.rule.update"
           ]
         },
         "x-cfPlanAvailability": {

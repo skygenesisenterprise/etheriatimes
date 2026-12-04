@@ -1,6 +1,6 @@
-import type { apiRestoreBackup } from "@zenthcloud/server/db/schema";
-import type { Destination } from "@zenthcloud/server/services/destination";
-import type { Mariadb } from "@zenthcloud/server/services/mariadb";
+import type { apiRestoreBackup } from "@etheriatimes/server/db/schema";
+import type { Destination } from "@etheriatimes/server/services/destination";
+import type { Mariadb } from "@etheriatimes/server/services/mariadb";
 import { quote } from "shell-quote";
 import type { z } from "zod";
 import { getS3Credentials } from "../backups/utils";

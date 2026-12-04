@@ -21,9 +21,9 @@ import {
 	readContainerFile,
 	uploadFileToContainer,
 	writeContainerFile,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { checkPermission } from "@zenthcloud/server/services/permission";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
+import { checkPermission } from "@etheriatimes/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
@@ -135,7 +135,7 @@ export const dockerRouter = createTRPCRouter({
 		});
 		const targets = [
 			...(!IS_CLOUD
-				? [{ serverId: null, name: "Zenthcloud instance", local: true }]
+				? [{ serverId: null, name: "Etheriatimes instance", local: true }]
 				: []),
 			...configuredServers
 				.filter((item) => accessibleIds.has(item.serverId) && item.sshKeyId)

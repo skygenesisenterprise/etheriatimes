@@ -1,39 +1,39 @@
 ---
 title: "Destinations"
-description: "S3-compatible storage destinations that backups are uploaded to. Generated from the `notploy` command surface."
+description: "S3-compatible storage destinations that backups are uploaded to. Generated from the `etheriatimes` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 S3-compatible storage destinations that backups are uploaded to.
 
-`notploy destination` exposes **7 commands**. They map one-to-one onto the `destination.*` API operations, so anything reachable from the dashboard is reachable from here.
+`etheriatimes destination` exposes **7 commands**. They map one-to-one onto the `destination.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy destination --help` to list these commands in your terminal, or
-	`notploy destination <command> --help` for a single command.
+	Run `etheriatimes destination --help` to list these commands in your terminal, or
+	`etheriatimes destination <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy destination all`
+### `etheriatimes destination all`
 
 Calls `GET /api/trpc/destination.all`.
 
 ```bash
-notploy destination all [options]
+etheriatimes destination all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination create`
+### `etheriatimes destination create`
 
 Calls `POST /api/trpc/destination.create`.
 
 ```bash
-notploy destination create --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
+etheriatimes destination create --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -50,12 +50,12 @@ notploy destination create --name <value> --provider <value> --accessKey <value>
 | `--objectStorageBucketId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination from-object-storage-bucket`
+### `etheriatimes destination from-object-storage-bucket`
 
 Calls `POST /api/trpc/destination.fromObjectStorageBucket`.
 
 ```bash
-notploy destination from-object-storage-bucket --objectStorageBucketId <value> [options]
+etheriatimes destination from-object-storage-bucket --objectStorageBucketId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -63,12 +63,12 @@ notploy destination from-object-storage-bucket --objectStorageBucketId <value> [
 | `--objectStorageBucketId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination one`
+### `etheriatimes destination one`
 
 Calls `GET /api/trpc/destination.one`.
 
 ```bash
-notploy destination one --destinationId <value> [options]
+etheriatimes destination one --destinationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -76,12 +76,12 @@ notploy destination one --destinationId <value> [options]
 | `--destinationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination remove`
+### `etheriatimes destination remove`
 
 Calls `POST /api/trpc/destination.remove`.
 
 ```bash
-notploy destination remove --destinationId <value> [options]
+etheriatimes destination remove --destinationId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -89,12 +89,12 @@ notploy destination remove --destinationId <value> [options]
 | `--destinationId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination test-connection`
+### `etheriatimes destination test-connection`
 
 Calls `POST /api/trpc/destination.testConnection`.
 
 ```bash
-notploy destination test-connection --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
+etheriatimes destination test-connection --name <value> --provider <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --additionalFlags <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -111,12 +111,12 @@ notploy destination test-connection --name <value> --provider <value> --accessKe
 | `--objectStorageBucketId <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy destination update`
+### `etheriatimes destination update`
 
 Calls `POST /api/trpc/destination.update`.
 
 ```bash
-notploy destination update --name <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --destinationId <value> --provider <value> --additionalFlags <json> [options]
+etheriatimes destination update --name <value> --accessKey <value> --bucket <value> --region <value> --endpoint <value> --secretAccessKey <value> --destinationId <value> --provider <value> --additionalFlags <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |

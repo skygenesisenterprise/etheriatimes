@@ -1,24 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runEtheriatimesd } from "../../../commands/etheriatimesd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/etheriatimesd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runEtheriatimesd: vi.fn(),
 }));
 
 describe("cf access token", () => {
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", undefined);
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.stubEnv("ETHERIATIMES_COMPLIANCE_REGION", undefined);
+		vi.mocked(runEtheriatimesd).mockReset();
+		vi.mocked(runEtheriatimesd).mockResolvedValue(0);
 	});
 
-	it("prints a token through zenthcloudd", async () => {
+	it("prints a token through etheriatimesd", async () => {
 		const result = await runCf(["access", "token", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runEtheriatimesd).toHaveBeenCalledWith([
 			"access",
 			"token",
 			"https://app.example.com",
@@ -29,16 +29,16 @@ describe("cf access token", () => {
 		await expect(runCf(["access", "token"])).rejects.toThrow(
 			"Not enough non-option arguments"
 		);
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runEtheriatimesd).not.toHaveBeenCalled();
 	});
 
 	it("uses the FedRAMP Access flow from the compliance context", async () => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", "fedramp_high");
+		vi.stubEnv("ETHERIATIMES_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf(["access", "token", "https://app.example.com"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runEtheriatimesd).toHaveBeenCalledWith([
 			"access",
 			"--fedramp",
 			"token",
@@ -46,10 +46,10 @@ describe("cf access token", () => {
 		]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting etheriatimesd", async () => {
 		await expect(
 			runCf(["access", "token", "https://app.example.com", "--local"])
 		).rejects.toThrow("--local is not supported by cf access token.");
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runEtheriatimesd).not.toHaveBeenCalled();
 	});
 });

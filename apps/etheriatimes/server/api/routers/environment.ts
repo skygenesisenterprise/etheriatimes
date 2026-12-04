@@ -7,8 +7,8 @@ import {
 	findEnvironmentsByProjectId,
 	isManagedCloud,
 	updateEnvironmentById,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import {
 	addNewEnvironment,
 	checkEnvironmentAccess,
@@ -16,7 +16,7 @@ import {
 	checkEnvironmentDeletionPermission,
 	checkPermission,
 	findMemberByUserId,
-} from "@zenthcloud/server/services/permission";
+} from "@etheriatimes/server/services/permission";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
 import { z } from "zod";

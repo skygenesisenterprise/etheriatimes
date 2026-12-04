@@ -20,7 +20,7 @@ export const aaa_audit$$logs$$v2$$org: JSONObject = {
           "properties": {
             "type": {
               "enum": [
-                "zenthcloud_admin",
+                "etheriatimes_admin",
                 "system",
                 "user"
               ],

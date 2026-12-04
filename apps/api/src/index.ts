@@ -17,8 +17,8 @@ const app = new Hono();
 
 // Initialize Inngest client
 export const inngest = new Inngest({
-	id: "zenthcloud-deployments",
-	name: "Zenthcloud Deployment Service",
+	id: "etheriatimes-deployments",
+	name: "Etheriatimes Deployment Service",
 });
 
 export const deploymentFunction = inngest.createFunction(

@@ -1,6 +1,6 @@
-import { findUserById, updateUser } from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { member, projects, server, user } from "@zenthcloud/server/db/schema";
+import { findUserById, updateUser } from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
+import { member, projects, server, user } from "@etheriatimes/server/db/schema";
 import { eq } from "drizzle-orm";
 
 /**

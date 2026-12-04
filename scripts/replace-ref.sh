@@ -1,9 +1,9 @@
 #!/bin/bash
 set -e
 
-# Script to replace zenthcloud, zenthcloud, and discord references with zenthcloud
+# Script to replace etheriatimes, etheriatimes, and discord references with etheriatimes
 
-REPO_ROOT="/home/liam/Bureau/enterprise/zenthcloud"
+REPO_ROOT="/home/liam/Bureau/enterprise/etheriatimes"
 cd "$REPO_ROOT"
 
 echo "Starting replacements..."
@@ -34,57 +34,57 @@ replace_in_files() {
     echo ""
 }
 
-# Step 1: Replace zenthcloud (case-insensitive)
-echo "=== Step 1: Replacing zenthcloud ==="
+# Step 1: Replace etheriatimes (case-insensitive)
+echo "=== Step 1: Replacing etheriatimes ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "zenthcloud" {} + | while read -r file; do
+    -exec grep -l "etheriatimes" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/zenthcloud/zenthcloud/gi' "$file"
+    sed -i 's/etheriatimes/etheriatimes/gi' "$file"
 done
 
 echo "Step 1 completed"
 echo ""
 
-# Step 2: Replace Zenthcloud (with space)
-echo "=== Step 2: Replacing Zenthcloud ==="
+# Step 2: Replace Etheriatimes (with space)
+echo "=== Step 2: Replacing Etheriatimes ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "Zenthcloud" {} + | while read -r file; do
+    -exec grep -l "Etheriatimes" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/Zenthcloud/Zenthcloud/g' "$file"
+    sed -i 's/Etheriatimes/Etheriatimes/g' "$file"
 done
 
 echo "Step 2 completed"
 echo ""
 
-# Step 3: Replace zenthcloud (case-insensitive)
-echo "=== Step 3: Replacing zenthcloud ==="
+# Step 3: Replace etheriatimes (case-insensitive)
+echo "=== Step 3: Replacing etheriatimes ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name="*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "zenthcloud" {} + | while read -r file; do
+    -exec grep -l "etheriatimes" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/zenthcloud/zenthcloud/gi' "$file"
+    sed -i 's/etheriatimes/etheriatimes/gi' "$file"
 done
 
 echo "Step 3 completed"
 echo ""
 
-# Step 4: Replace Notploy (with capital N)
-echo "=== Step 4: Replacing Notploy ==="
+# Step 4: Replace Etheriatimes (with capital N)
+echo "=== Step 4: Replacing Etheriatimes ==="
 find . -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.jsx" -o -name "*.json" -o -name "*.md" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.html" -o -name "*.css" \) \
     ! -path "./node_modules/*" \
     ! -path "./.git/*" \
     ! -path "./.pnpm-store/*" \
-    -exec grep -l "Notploy" {} + | while read -r file; do
+    -exec grep -l "Etheriatimes" {} + | while read -r file; do
     echo "  Processing: $file"
-    sed -i 's/Notploy/Zenthcloud/g' "$file"
+    sed -i 's/Etheriatimes/Etheriatimes/g' "$file"
 done
 
 echo "Step 4 completed"

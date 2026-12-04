@@ -4,15 +4,15 @@
 import type { JSONObject } from "@modelcontextprotocol/server";
 
 /**
- * The schema of `zenthcloud-pipelines_Format`.
+ * The schema of `etheriatimes-pipelines_Format`.
  */
-export const zenthcloud$$pipelines_Format: JSONObject = {
+export const etheriatimes$$pipelines_Format: JSONObject = {
   "description": "Defines the data format of the events.",
   "oneOf": [
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_JsonFormat"
+          "$ref": "#/$defs/etheriatimes-pipelines_JsonFormat"
         },
         {
           "properties": {
@@ -33,7 +33,7 @@ export const zenthcloud$$pipelines_Format: JSONObject = {
     {
       "allOf": [
         {
-          "$ref": "#/$defs/zenthcloud-pipelines_ParquetFormat"
+          "$ref": "#/$defs/etheriatimes-pipelines_ParquetFormat"
         },
         {
           "properties": {

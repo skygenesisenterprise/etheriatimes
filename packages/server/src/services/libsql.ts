@@ -1,17 +1,17 @@
-import { db } from "@zenthcloud/server/db";
+import { db } from "@etheriatimes/server/db";
 import {
 	type apiCreateLibsql,
 	backups,
 	buildAppName,
 	libsql,
-} from "@zenthcloud/server/db/schema";
-import { generatePassword } from "@zenthcloud/server/templates";
-import { buildLibsql } from "@zenthcloud/server/utils/databases/libsql";
+} from "@etheriatimes/server/db/schema";
+import { generatePassword } from "@etheriatimes/server/templates";
+import { buildLibsql } from "@etheriatimes/server/utils/databases/libsql";
 import {
 	pullImage,
 	waitForSwarmServiceConvergence,
-} from "@zenthcloud/server/utils/docker/utils";
-import { execAsyncRemote } from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server/utils/docker/utils";
+import { execAsyncRemote } from "@etheriatimes/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, getTableColumns } from "drizzle-orm";
 import { quote } from "shell-quote";

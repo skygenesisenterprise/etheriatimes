@@ -4,19 +4,19 @@ import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-import { setupDirectories } from "@zenthcloud/server/setup/config-paths";
-import { initializePostgres } from "@zenthcloud/server/setup/postgres-setup";
+import { setupDirectories } from "@etheriatimes/server/setup/config-paths";
+import { initializePostgres } from "@etheriatimes/server/setup/postgres-setup";
 import {
 	initializeNetwork,
 	initializeSwarm,
-} from "@zenthcloud/server/setup/setup";
+} from "@etheriatimes/server/setup/setup";
 import {
 	createDefaultMiddlewares,
 	createDefaultServerTraefikConfig,
 	createDefaultTraefikConfig,
 	initializeStandaloneTraefik,
 	TRAEFIK_VERSION,
-} from "@zenthcloud/server/setup/traefik-setup";
+} from "@etheriatimes/server/setup/traefik-setup";
 
 (async () => {
 	try {
@@ -29,9 +29,9 @@ import {
 		await execAsync(`docker pull traefik:v${TRAEFIK_VERSION}`);
 		await initializeStandaloneTraefik();
 		await initializePostgres();
-		console.log("Zenthcloud setup completed");
+		console.log("Etheriatimes setup completed");
 		exit(0);
 	} catch (e) {
-		console.error("Error in zenthcloud setup", e);
+		console.error("Error in etheriatimes setup", e);
 	}
 })();

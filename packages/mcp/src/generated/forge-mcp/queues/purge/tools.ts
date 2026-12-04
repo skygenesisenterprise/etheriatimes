@@ -108,7 +108,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.ack"
+            "com.etheriatimes.edge.worker.queue.ack"
           ]
         }
       },
@@ -229,7 +229,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.read"
+            "com.etheriatimes.edge.worker.queue.read"
           ]
         }
       },

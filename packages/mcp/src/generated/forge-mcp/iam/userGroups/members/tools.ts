@@ -108,7 +108,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.create"
+            "com.etheriatimes.api.account.member.create"
           ]
         },
         "x-cfPlanAvailability": {
@@ -225,7 +225,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.delete"
+            "com.etheriatimes.api.account.member.delete"
           ]
         },
         "x-cfPlanAvailability": {
@@ -340,7 +340,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.read"
+            "com.etheriatimes.api.account.member.read"
           ]
         },
         "x-cfPlanAvailability": {
@@ -490,7 +490,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.member.read"
+            "com.etheriatimes.api.account.member.read"
           ]
         },
         "x-cfPlanAvailability": {

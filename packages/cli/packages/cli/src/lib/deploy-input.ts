@@ -5,15 +5,15 @@ import type { SharedUploadArgs } from "../commands/deploy/shared.js";
 import type {
 	BuildOutputWorker,
 	ResolvedOutputWorkerConfig,
-} from "@zenthcloud/build-output-utils";
-import type { ModuleType } from "@zenthcloud/config";
+} from "@etheriatimes/build-output-utils";
+import type { ModuleType } from "@etheriatimes/config";
 import type {
 	ContainerDeployConfig,
 	DeployProps,
 	TriggerProps,
 	VersionsUploadProps,
 	WorkerBuildResult,
-} from "@zenthcloud/deploy-helpers";
+} from "@etheriatimes/deploy-helpers";
 import type {
 	CfModule,
 	CfModuleType,
@@ -22,7 +22,7 @@ import type {
 	Entry,
 	Route,
 	ValidatedAssetsOptions,
-} from "@zenthcloud/workers-utils";
+} from "@etheriatimes/workers-utils";
 
 type DeployUploadArgs = SharedUploadArgs & {
 	provision?: boolean;

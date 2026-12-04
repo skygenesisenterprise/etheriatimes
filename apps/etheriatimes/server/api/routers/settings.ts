@@ -17,7 +17,7 @@ import {
 	getConfiguredProduct,
 	getDockerDiskUsage,
 	getLogCleanupStatus,
-	getZenthcloudImageTag,
+	getEtheriatimesImageTag,
 	getRemoteDocker,
 	getServerIpCandidates,
 	getUpdateData,
@@ -27,7 +27,7 @@ import {
 	isExternalJobsEnabled,
 	isManagedCloud,
 	isUpdateInstallable,
-	ZENTHCLOUD_IMAGE,
+	ETHERIATIMES_IMAGE,
 	normalizeVersion,
 	parseRawConfig,
 	paths,
@@ -56,14 +56,14 @@ import {
 	writeMainConfig,
 	writeTraefikConfigInPath,
 	writeTraefikSetup,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
-import { checkPermission } from "@zenthcloud/server/services/permission";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
+import { checkPermission } from "@etheriatimes/server/services/permission";
 import {
 	isValidIpAddress,
 	sortIpCandidates,
-} from "@zenthcloud/server/utils/ip-address";
-import { generateOpenApiDocument } from "@zenthcloud/trpc-openapi";
+} from "@etheriatimes/server/utils/ip-address";
+import { generateOpenApiDocument } from "@etheriatimes/trpc-openapi";
 import { TRPCError } from "@trpc/server";
 import { eq, sql } from "drizzle-orm";
 import { scheduledJobs, scheduleJob } from "node-schedule";
@@ -165,11 +165,11 @@ export const settingsRouter = createTRPCRouter({
 		if (IS_CLOUD) {
 			return true;
 		}
-		await reloadDockerResource("zenthcloud", undefined, packageInfo.version);
+		await reloadDockerResource("etheriatimes", undefined, packageInfo.version);
 		await audit(ctx, {
 			action: "reload",
 			resourceType: "settings",
-			resourceName: "zenthcloud",
+			resourceName: "etheriatimes",
 		});
 		return true;
 	}),
@@ -189,7 +189,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(apiServerSchema)
 		.mutation(async ({ input, ctx }) => {
 			// Run in background so the request returns immediately; avoids proxy timeouts.
-			void reloadDockerResource("zenthcloud-traefik", input?.serverId).catch(
+			void reloadDockerResource("etheriatimes-traefik", input?.serverId).catch(
 				(err) => {
 					console.error("reloadTraefik background:", err);
 				},
@@ -197,16 +197,16 @@ export const settingsRouter = createTRPCRouter({
 			await audit(ctx, {
 				action: "reload",
 				resourceType: "settings",
-				resourceName: "zenthcloud-traefik",
+				resourceName: "etheriatimes-traefik",
 			});
 			return true;
 		}),
 	toggleDashboard: adminProcedure
 		.input(apiEnableDashboard)
 		.mutation(async ({ input, ctx }) => {
-			const ports = await readPorts("zenthcloud-traefik", input.serverId);
+			const ports = await readPorts("etheriatimes-traefik", input.serverId);
 			const env = await readEnvironmentVariables(
-				"zenthcloud-traefik",
+				"etheriatimes-traefik",
 				input.serverId,
 			);
 			const preparedEnv = prepareEnvironmentVariables(env);
@@ -389,8 +389,8 @@ export const settingsRouter = createTRPCRouter({
 				updateLetsEncryptEmail(input.letsEncryptEmail);
 			}
 
-			// Register the control-plane hostname in the organization's Zenthcloud
-			// Internal DNS so names like `console.zenthcloud.lan` resolve inside the
+			// Register the control-plane hostname in the organization's Etheriatimes
+			// Internal DNS so names like `console.etheriatimes.lan` resolve inside the
 			// LAN, the same way application domains do.
 			const organizationId = ctx.session?.activeOrganizationId;
 			const internalDns =
@@ -607,7 +607,7 @@ export const settingsRouter = createTRPCRouter({
 		if (IS_CLOUD) {
 			return true;
 		}
-		const traefikConfig = readConfig("zenthcloud");
+		const traefikConfig = readConfig("etheriatimes");
 		return traefikConfig;
 	}),
 	updateWebServerTraefikConfig: adminProcedure
@@ -616,7 +616,7 @@ export const settingsRouter = createTRPCRouter({
 			if (IS_CLOUD) {
 				return true;
 			}
-			writeConfig("zenthcloud", input.traefikConfig);
+			writeConfig("etheriatimes", input.traefikConfig);
 			await audit(ctx, {
 				action: "update",
 				resourceType: "settings",
@@ -689,24 +689,24 @@ export const settingsRouter = createTRPCRouter({
 			"update",
 			"--force",
 			"--image",
-			`${ZENTHCLOUD_IMAGE}:${data.latestVersion}`,
-			"zenthcloud",
+			`${ETHERIATIMES_IMAGE}:${data.latestVersion}`,
+			"etheriatimes",
 		]);
 		await audit(ctx, {
 			action: "update",
 			resourceType: "settings",
-			resourceName: "zenthcloud-version",
+			resourceName: "etheriatimes-version",
 		});
 
 		return true;
 	}),
 
-	getZenthcloudVersion: protectedProcedure.query(() => {
+	getEtheriatimesVersion: protectedProcedure.query(() => {
 		// The UI shows a clean version (`1.0.1`), not the raw package/tag value.
 		return normalizeVersion(packageInfo.version) ?? packageInfo.version;
 	}),
 	getReleaseTag: protectedProcedure.query(() => {
-		return getZenthcloudImageTag();
+		return getEtheriatimesImageTag();
 	}),
 	readDirectories: protectedProcedure
 		.input(apiServerSchema)
@@ -909,14 +909,14 @@ export const settingsRouter = createTRPCRouter({
 				}
 				try {
 					const container = await docker
-						.getContainer("zenthcloud-traefik")
+						.getContainer("etheriatimes-traefik")
 						.inspect();
 					if (container.State?.Running) {
 						status = "running";
 						version = container.Config?.Image ?? null;
 					}
 				} catch {
-					const service = await docker.getService("zenthcloud-traefik").inspect();
+					const service = await docker.getService("etheriatimes-traefik").inspect();
 					const replicas = service.Spec?.Mode?.Replicated?.Replicas;
 					const tasks = await docker.listTasks({
 						filters: { service: [service.ID], desiredState: ["running"] },
@@ -1088,8 +1088,8 @@ export const settingsRouter = createTRPCRouter({
 			});
 
 			openApiDocument.info = {
-				title: "Zenthcloud API",
-				description: "Endpoints for zenthcloud",
+				title: "Etheriatimes API",
+				description: "Endpoints for etheriatimes",
 				version: packageInfo.version,
 			};
 
@@ -1119,7 +1119,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
 			const envVars = await readEnvironmentVariables(
-				"zenthcloud-traefik",
+				"etheriatimes-traefik",
 				input?.serverId,
 			);
 			return envVars;
@@ -1129,7 +1129,7 @@ export const settingsRouter = createTRPCRouter({
 		.input(z.object({ env: z.string(), serverId: z.string().optional() }))
 		.mutation(async ({ input, ctx }) => {
 			const envs = prepareEnvironmentVariables(input.env);
-			const ports = await readPorts("zenthcloud-traefik", input?.serverId);
+			const ports = await readPorts("etheriatimes-traefik", input?.serverId);
 
 			// Run in background so the request returns immediately; client polls /api/health.
 			void writeTraefikSetup({
@@ -1149,7 +1149,7 @@ export const settingsRouter = createTRPCRouter({
 	haveTraefikDashboardPortEnabled: adminProcedure
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
-			const ports = await readPorts("zenthcloud-traefik", input?.serverId);
+			const ports = await readPorts("etheriatimes-traefik", input?.serverId);
 			return ports.some((port) => port.targetPort === 8080);
 		}),
 
@@ -1253,7 +1253,7 @@ export const settingsRouter = createTRPCRouter({
 			if (input.enable) {
 				const config = {
 					accessLog: {
-						filePath: "/etc/zenthcloud/traefik/dynamic/access.log",
+						filePath: "/etc/etheriatimes/traefik/dynamic/access.log",
 						format: "json",
 						bufferingSize: 100,
 					},
@@ -1398,7 +1398,7 @@ export const settingsRouter = createTRPCRouter({
 					});
 				}
 				const env = await readEnvironmentVariables(
-					"zenthcloud-traefik",
+					"etheriatimes-traefik",
 					input?.serverId,
 				);
 
@@ -1447,7 +1447,7 @@ export const settingsRouter = createTRPCRouter({
 	getTraefikPorts: adminProcedure
 		.input(apiServerSchema)
 		.query(async ({ input }) => {
-			const ports = await readPorts("zenthcloud-traefik", input?.serverId);
+			const ports = await readPorts("etheriatimes-traefik", input?.serverId);
 			return ports;
 		}),
 	updateLogCleanup: protectedProcedure
@@ -1478,11 +1478,11 @@ export const settingsRouter = createTRPCRouter({
 		return getLogCleanupStatus();
 	}),
 
-	getZenthcloudCloudIps: adminProcedure.query(async () => {
+	getEtheriatimesCloudIps: adminProcedure.query(async () => {
 		if (!IS_CLOUD) {
 			return [];
 		}
-		const ips = process.env.ZENTHCLOUD_CLOUD_IPS?.split(",");
+		const ips = process.env.ETHERIATIMES_CLOUD_IPS?.split(",");
 		return ips;
 	}),
 });

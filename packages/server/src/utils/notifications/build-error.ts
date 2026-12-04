@@ -1,7 +1,7 @@
-import { db } from "@zenthcloud/server/db";
-import { notifications } from "@zenthcloud/server/db/schema";
-import BuildFailedEmail from "@zenthcloud/server/emails/emails/build-failed";
-import { redactSecrets } from "@zenthcloud/server/utils/security/redact";
+import { db } from "@etheriatimes/server/db";
+import { notifications } from "@etheriatimes/server/db/schema";
+import BuildFailedEmail from "@etheriatimes/server/emails/emails/build-failed";
+import { redactSecrets } from "@etheriatimes/server/utils/security/redact";
 import { render } from "@react-email/components";
 import { format } from "date-fns";
 import { and, eq } from "drizzle-orm";
@@ -50,7 +50,7 @@ export const sendBuildErrorNotifications = async ({
 		),
 		with: {
 			email: true,
-			zenthcloud: true,
+			etheriatimes: true,
 			telegram: true,
 			slack: true,
 			resend: true,
@@ -68,7 +68,7 @@ export const sendBuildErrorNotifications = async ({
 		const {
 			email,
 			resend,
-			zenthcloud,
+			etheriatimes,
 			telegram,
 			slack,
 			gotify,
@@ -95,7 +95,7 @@ export const sendBuildErrorNotifications = async ({
 				if (email) {
 					await sendEmailNotification(
 						email,
-						"Build failed for zenthcloud",
+						"Build failed for etheriatimes",
 						template,
 					);
 				}
@@ -103,19 +103,19 @@ export const sendBuildErrorNotifications = async ({
 				if (resend) {
 					await sendResendNotification(
 						resend,
-						"Build failed for zenthcloud",
+						"Build failed for etheriatimes",
 						template,
 					);
 				}
 			}
 
-			if (zenthcloud) {
+			if (etheriatimes) {
 				const decorate = (decoration: string, text: string) =>
-					`${zenthcloud.decoration ? decoration : ""} ${text}`.trim();
+					`${etheriatimes.decoration ? decoration : ""} ${text}`.trim();
 
 				const limitCharacter = 800;
 				const truncatedErrorMessage = errorMessage.substring(0, limitCharacter);
-				await sendDiscordNotification(zenthcloud, {
+				await sendDiscordNotification(etheriatimes, {
 					title: decorate(">", "`⚠️` Build Failed"),
 					color: 0xed4245,
 					fields: [
@@ -160,7 +160,7 @@ export const sendBuildErrorNotifications = async ({
 					],
 					timestamp: date.toISOString(),
 					footer: {
-						text: "Zenthcloud Build Notification",
+						text: "Etheriatimes Build Notification",
 					},
 				});
 			}
@@ -273,7 +273,7 @@ ${errorMessage}
 
 [View Build Details](${buildLink})`,
 					channel: mattermost.channel,
-					username: mattermost.username || "Zenthcloud Bot",
+					username: mattermost.username || "Etheriatimes Bot",
 				});
 			}
 

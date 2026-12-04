@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes the navigation (meta.json) for the new Notploy-native taxonomy.
+# Writes the navigation (meta.json) for the new Etheriatimes-native taxonomy.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cd content/docs
@@ -8,9 +8,9 @@ w() { mkdir -p "$(dirname "$1")"; cat > "$1"; }
 
 w meta.json <<'JSON'
 {
-	"title": "Notploy Documentation",
+	"title": "Etheriatimes Documentation",
 	"pages": [
-		"---Discover Notploy---",
+		"---Discover Etheriatimes---",
 		"discover",
 		"---Get started---",
 		"get-started",
@@ -22,7 +22,7 @@ w meta.json <<'JSON'
 		"operate",
 		"---Develop & integrate---",
 		"develop",
-		"---Notploy Cloud---",
+		"---Etheriatimes Cloud---",
 		"cloud",
 		"---Security---",
 		"security",
@@ -36,8 +36,8 @@ JSON
 
 w discover/meta.json <<'JSON'
 {
-	"title": "Discover Notploy",
-	"description": "What Notploy is, the problems it solves, and the model behind the platform.",
+	"title": "Discover Etheriatimes",
+	"description": "What Etheriatimes is, the problems it solves, and the model behind the platform.",
 	"icon": "Compass",
 	"pages": [
 		"index",
@@ -106,7 +106,7 @@ JSON
 w applications/sources/meta.json <<'JSON'
 {
 	"title": "Sources & providers",
-	"description": "Where Notploy pulls code and images from.",
+	"description": "Where Etheriatimes pulls code and images from.",
 	"pages": ["index", "github", "gitlab", "bitbucket", "gitea", "docker"]
 }
 JSON
@@ -138,7 +138,7 @@ w applications/domains/meta.json <<'JSON'
 {
 	"title": "Domains",
 	"description": "Route traffic to your services and terminate TLS.",
-	"pages": ["index", "generated", "zenthcloud", "others"]
+	"pages": ["index", "generated", "etheriatimes", "others"]
 }
 JSON
 
@@ -177,7 +177,7 @@ JSON
 w infrastructure/dns-providers/meta.json <<'JSON'
 {
 	"title": "DNS providers",
-	"pages": ["index", "zenthcloud", "route53"]
+	"pages": ["index", "etheriatimes", "route53"]
 }
 JSON
 
@@ -193,7 +193,7 @@ w infrastructure/object-storage/meta.json <<'JSON'
 {
 	"title": "Object storage (S3)",
 	"description": "S3-compatible destinations for database and volume backups.",
-	"pages": ["index", "aws-s3", "zenthcloud-r2", "backblaze-b2", "cloud-storage", "actions"]
+	"pages": ["index", "aws-s3", "etheriatimes-r2", "backblaze-b2", "cloud-storage", "actions"]
 }
 JSON
 
@@ -270,14 +270,14 @@ JSON
 w operate/guides/meta.json <<'JSON'
 {
 	"title": "Guides",
-	"pages": ["production-hardening", "zenthcloud-tunnels", "tailscale"]
+	"pages": ["production-hardening", "etheriatimes-tunnels", "tailscale"]
 }
 JSON
 
 w develop/meta.json <<'JSON'
 {
 	"title": "Develop & integrate",
-	"description": "CLI, API, SDK, MCP and editor integrations for automating Notploy.",
+	"description": "CLI, API, SDK, MCP and editor integrations for automating Etheriatimes.",
 	"icon": "Code",
 	"pages": [
 		"index",
@@ -295,7 +295,7 @@ JSON
 w develop/cli/meta.json <<'JSON'
 {
 	"title": "CLI",
-	"description": "Command-line interface for managing Notploy from your terminal.",
+	"description": "Command-line interface for managing Etheriatimes from your terminal.",
 	"icon": "SquareTerminal",
 	"pages": ["---Get started---", "index", "authentication", "---Commands---", "project", "application", "databases", "enviroment"]
 }
@@ -304,7 +304,7 @@ JSON
 w develop/examples/meta.json <<'JSON'
 {
 	"title": "Examples",
-	"description": "Application blueprints you can deploy on Notploy.",
+	"description": "Application blueprints you can deploy on Etheriatimes.",
 	"pages": [
 		"nextjs",
 		"vite-react",
@@ -329,7 +329,7 @@ JSON
 
 w cloud/meta.json <<'JSON'
 {
-	"title": "Notploy Cloud",
+	"title": "Etheriatimes Cloud",
 	"description": "The managed control plane: onboarding, plans and how it differs from Self-Hosted.",
 	"icon": "Cloud",
 	"pages": ["index", "onboarding", "plans", "editions"]
@@ -356,7 +356,7 @@ JSON
 w migration/meta.json <<'JSON'
 {
 	"title": "Migration & compatibility",
-	"description": "Moving to Notploy from Dokploy, and what compatibility to expect.",
+	"description": "Moving to Etheriatimes from Dokploy, and what compatibility to expect.",
 	"icon": "GitMerge",
 	"pages": ["index", "from-dokploy", "compatibility"]
 }
@@ -374,7 +374,7 @@ JSON
 w reference/api/meta.json <<'JSON'
 {
 	"title": "API reference",
-	"description": "REST endpoints exposed by the Notploy control plane.",
+	"description": "REST endpoints exposed by the Etheriatimes control plane.",
 	"icon": "Code",
 	"pages": ["index", "..."]
 }

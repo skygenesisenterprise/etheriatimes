@@ -1,4 +1,4 @@
-import { runInTempDir, seed } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir, seed } from "@etheriatimes/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -52,8 +52,8 @@ describe("the API client URL-encodes positional path params", () => {
 	];
 
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", "test-token");
-		vi.stubEnv("ZENTHCLOUD_API_BASE_URL", TEST_BASE_URL);
+		vi.stubEnv("ETHERIATIMES_API_TOKEN", "test-token");
+		vi.stubEnv("ETHERIATIMES_API_BASE_URL", TEST_BASE_URL);
 	});
 
 	/**
@@ -69,9 +69,9 @@ describe("the API client URL-encodes positional path params", () => {
 			})
 		);
 		await runCf(["kv", "namespaces", "get", namespaceId], {
-			ZENTHCLOUD_API_TOKEN: "test-token",
-			ZENTHCLOUD_BASE_URL: TEST_BASE_URL,
-			ZENTHCLOUD_ACCOUNT_ID: SAFE_ACCOUNT,
+			ETHERIATIMES_API_TOKEN: "test-token",
+			ETHERIATIMES_BASE_URL: TEST_BASE_URL,
+			ETHERIATIMES_ACCOUNT_ID: SAFE_ACCOUNT,
 		});
 		if (captured === undefined) {
 			throw new Error("the client issued no request");
@@ -158,7 +158,7 @@ describe("generated enum file flags", () => {
 		errSpy.mockRestore();
 	});
 
-	const ENV = { ZENTHCLOUD_ACCOUNT_ID: "test-account" };
+	const ENV = { ETHERIATIMES_ACCOUNT_ID: "test-account" };
 	const args = ["r2", "buckets", "create", "--name", "example", "--dry-run"];
 
 	it("validates the resolved value and passes it to the generated handler", async () => {

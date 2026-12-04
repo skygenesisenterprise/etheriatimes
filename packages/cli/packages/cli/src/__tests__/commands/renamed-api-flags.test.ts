@@ -1,4 +1,4 @@
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@etheriatimes/workers-utils/test-helpers";
 import { http, HttpResponse } from "msw/http";
 import {
 	afterEach,
@@ -24,9 +24,9 @@ describe("API fields renamed off cf-owned flags", () => {
 	setupMsw();
 
 	const ENV = {
-		ZENTHCLOUD_API_TOKEN: "test-token",
-		ZENTHCLOUD_API_BASE_URL: TEST_BASE_URL,
-		ZENTHCLOUD_ACCOUNT_ID: "test-account",
+		ETHERIATIMES_API_TOKEN: "test-token",
+		ETHERIATIMES_API_BASE_URL: TEST_BASE_URL,
+		ETHERIATIMES_ACCOUNT_ID: "test-account",
 		CI: "true",
 	};
 	const ZONE = "023e105f4ecef8ad9ca31a8372d0c353";
@@ -74,7 +74,7 @@ describe("API fields renamed off cf-owned flags", () => {
 			"update",
 			"--zone",
 			ZONE,
-			"--zenthcloud-version",
+			"--etheriatimes-version",
 			"1.0",
 			"--detection-mode",
 			"arm",

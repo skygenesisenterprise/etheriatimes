@@ -1,17 +1,17 @@
-import type { Compose, ComposeSpecification } from "@zenthcloud/server";
+import type { Compose, ComposeSpecification } from "@etheriatimes/server";
 import {
 	addAppNameToPreventCollision,
 	addSuffixToAllProperties,
-} from "@zenthcloud/server";
-import { addDomainToCompose } from "@zenthcloud/server/utils/docker/domain";
-import { execAsyncRemote } from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server";
+import { addDomainToCompose } from "@etheriatimes/server/utils/docker/domain";
+import { execAsyncRemote } from "@etheriatimes/server/utils/process/execAsync";
 import { expect, test, vi } from "vitest";
 import { stringify } from "yaml";
 import composeSpec from "../../../components/shared/compose-spec.json";
 
-vi.mock("@zenthcloud/server/utils/process/execAsync", async (importOriginal) => ({
+vi.mock("@etheriatimes/server/utils/process/execAsync", async (importOriginal) => ({
 	...(await importOriginal<
-		typeof import("@zenthcloud/server/utils/process/execAsync")
+		typeof import("@etheriatimes/server/utils/process/execAsync")
 	>()),
 	execAsyncRemote: vi.fn(),
 }));

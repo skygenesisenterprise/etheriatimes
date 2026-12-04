@@ -2,7 +2,7 @@ import {
 	findPortConflict,
 	isValidPortNumber,
 	normalizePortMappings,
-} from "@zenthcloud/server/utils/network/ports";
+} from "@etheriatimes/server/utils/network/ports";
 import { describe, expect, it } from "vitest";
 
 describe("isValidPortNumber", () => {

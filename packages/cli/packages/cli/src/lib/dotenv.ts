@@ -1,26 +1,26 @@
-import { loadEnv } from "@zenthcloud/workers-utils/local-env";
+import { loadEnv } from "@etheriatimes/workers-utils/local-env";
 import { DEPENDENCIES_INSTRUMENTATION_ENV_VAR } from "./dependencies-instrumentation.js";
 
-interface ZenthcloudDotEnvOptions {
+interface EtheriatimesDotEnvOptions {
 	mode?: string;
 	local?: boolean;
 }
 
-const ZENTHCLOUD_DOTENV_VARIABLES = new Set([
-	"ZENTHCLOUD_ACCESS_CLIENT_ID",
-	"ZENTHCLOUD_ACCESS_CLIENT_SECRET",
-	"ZENTHCLOUD_ACCOUNT_ID",
-	"ZENTHCLOUD_API_TOKEN",
-	"ZENTHCLOUD_COMPLIANCE_REGION",
+const ETHERIATIMES_DOTENV_VARIABLES = new Set([
+	"ETHERIATIMES_ACCESS_CLIENT_ID",
+	"ETHERIATIMES_ACCESS_CLIENT_SECRET",
+	"ETHERIATIMES_ACCOUNT_ID",
+	"ETHERIATIMES_API_TOKEN",
+	"ETHERIATIMES_COMPLIANCE_REGION",
 	DEPENDENCIES_INSTRUMENTATION_ENV_VAR,
-	"ZENTHCLOUD_ZONE_ID",
-	// TODO: Remove once cf has a ZENTHCLOUD_ replacement for selecting the
+	"ETHERIATIMES_ZONE_ID",
+	// TODO: Remove once cf has a ETHERIATIMES_ replacement for selecting the
 	// API environment.
 	"WRANGLER_API_ENVIRONMENT",
 ]);
 
-function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
-	return ZENTHCLOUD_DOTENV_VARIABLES.has(name);
+function isSupportedEtheriatimesDotEnvVariable(name: string): boolean {
+	return ETHERIATIMES_DOTENV_VARIABLES.has(name);
 }
 
 /**
@@ -29,8 +29,8 @@ function isSupportedZenthcloudDotEnvVariable(name: string): boolean {
  * Existing process values retain loadEnv's higher precedence. The returned
  * callback removes the file values added by this invocation.
  */
-export async function applyZenthcloudDotEnv(
-	options: ZenthcloudDotEnvOptions = {}
+export async function applyEtheriatimesDotEnv(
+	options: EtheriatimesDotEnvOptions = {}
 ): Promise<() => void> {
 	if (options.local) {
 		return () => {};
@@ -41,7 +41,7 @@ export async function applyZenthcloudDotEnv(
 
 	for (const [name, value] of Object.entries(loaded.values)) {
 		if (
-			!isSupportedZenthcloudDotEnvVariable(name) ||
+			!isSupportedEtheriatimesDotEnvVariable(name) ||
 			loaded.sources[name]?.type !== "file"
 		) {
 			continue;
@@ -57,12 +57,12 @@ export async function applyZenthcloudDotEnv(
 	};
 }
 
-/** Run a callback with Zenthcloud dotenv values applied. */
-export async function withZenthcloudDotEnv<T>(
-	options: ZenthcloudDotEnvOptions,
+/** Run a callback with Etheriatimes dotenv values applied. */
+export async function withEtheriatimesDotEnv<T>(
+	options: EtheriatimesDotEnvOptions,
 	callback: () => T | Promise<T>
 ): Promise<T> {
-	const restore = await applyZenthcloudDotEnv(options);
+	const restore = await applyEtheriatimesDotEnv(options);
 	try {
 		return await callback();
 	} finally {
@@ -104,7 +104,7 @@ const GLOBAL_DOTENV_EXCLUSIONS = new Set([
 ]);
 
 /** Whether cf may temporarily load local dotenv values for this command. */
-export function shouldApplyZenthcloudDotEnv(
+export function shouldApplyEtheriatimesDotEnv(
 	command: string,
 	isLocal: boolean
 ): boolean {

@@ -1,13 +1,13 @@
 import { TRPCError } from "@trpc/server";
-import { db } from "@zenthcloud/server/db";
+import { db } from "@etheriatimes/server/db";
 import {
 	environments,
 	member,
 	organization,
 	schedules,
 	user,
-} from "@zenthcloud/server/db/schema";
-import { organizationLimitMessage } from "@zenthcloud/server/services/onboarding-paths";
+} from "@etheriatimes/server/db/schema";
+import { organizationLimitMessage } from "@etheriatimes/server/services/onboarding-paths";
 import { eq } from "drizzle-orm";
 import { getCurrentPlan, getCurrentPlanForUser } from "@/server/utils/billing";
 

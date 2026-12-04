@@ -1,6 +1,6 @@
-# Notploy Documentation (New)
+# Etheriatimes Documentation (New)
 
-This is a fresh Fumadocs project with the complete Notploy documentation migrated from the old docs project.
+This is a fresh Fumadocs project with the complete Etheriatimes documentation migrated from the old docs project.
 
 ## Features
 

@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
-import { addSuffixToNetworksRoot, generateRandomHash } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@etheriatimes/server";
+import { addSuffixToNetworksRoot, generateRandomHash } from "@etheriatimes/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -286,13 +286,13 @@ services:
   web:
     image: nginx:latest
     networks:
-      - zenthcloud-network
+      - etheriatimes-network
 
 networks:
-  zenthcloud-network:
+  etheriatimes-network:
 `;
 
-test("It shouldn't add suffix to zenthcloud-network", () => {
+test("It shouldn't add suffix to etheriatimes-network", () => {
 	const composeData = parse(composeFile7) as ComposeSpecification;
 
 	const suffix = generateRandomHash();
@@ -304,6 +304,6 @@ test("It shouldn't add suffix to zenthcloud-network", () => {
 
 	expect(networks).toBeDefined();
 	for (const networkKey of Object.keys(networks)) {
-		expect(networkKey).toContain("zenthcloud-network");
+		expect(networkKey).toContain("etheriatimes-network");
 	}
 });

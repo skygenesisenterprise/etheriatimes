@@ -3,7 +3,7 @@ package containers
 import (
 	"strings"
 
-	"github.com/skygenesisenterprise/zenthcloud/apps/monitoring/config"
+	"github.com/skygenesisenterprise/etheriatimes/apps/monitoring/config"
 )
 
 var monitorConfig *MonitoringConfig

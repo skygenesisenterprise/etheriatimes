@@ -1,12 +1,12 @@
-import type { BackupSchedule } from "@zenthcloud/server/services/backup";
-import type { Compose } from "@zenthcloud/server/services/compose";
+import type { BackupSchedule } from "@etheriatimes/server/services/backup";
+import type { Compose } from "@etheriatimes/server/services/compose";
 import {
 	createDeploymentBackup,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { findEnvironmentById } from "@zenthcloud/server/services/environment";
-import { findProjectById } from "@zenthcloud/server/services/project";
+} from "@etheriatimes/server/services/deployment";
+import { findDestinationById } from "@etheriatimes/server/services/destination";
+import { findEnvironmentById } from "@etheriatimes/server/services/environment";
+import { findProjectById } from "@etheriatimes/server/services/project";
 import { sendDatabaseBackupNotifications } from "../notifications/database-backup";
 import { execAsync, execAsyncRemote } from "../process/execAsync";
 import { redactBackupError } from "./redact";

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/zenthcloud/releases */
+/** Mirrors the payload of https://api.github.com/repos/skygenesisenterprise/etheriatimes/releases */
 const release = (tagName: string, extra: Record<string, unknown> = {}) => ({
 	tag_name: tagName,
 	draft: false,
@@ -14,9 +14,9 @@ const completeRelease = (
 	extra: Record<string, unknown> = {},
 ) =>
 	release(tagName, {
-		html_url: `https://github.com/skygenesisenterprise/zenthcloud/releases/tag/${tagName}`,
+		html_url: `https://github.com/skygenesisenterprise/etheriatimes/releases/tag/${tagName}`,
 		published_at: "2026-01-01T00:00:00Z",
-		assets: [{ name: "install.sh" }, { name: "install-zenthcloud.sh" }],
+		assets: [{ name: "install.sh" }, { name: "install-etheriatimes.sh" }],
 		...extra,
 	});
 
@@ -33,7 +33,7 @@ const okResponse = (releases: unknown[]) =>
  */
 const importFresh = async () => {
 	vi.resetModules();
-	return await import("@zenthcloud/server/services/settings");
+	return await import("@etheriatimes/server/services/settings");
 };
 
 describe("update check", () => {
@@ -47,7 +47,7 @@ describe("update check", () => {
 
 	afterEach(() => {
 		vi.useRealTimers();
-		vi.doUnmock("@zenthcloud/server/utils/process/execAsync");
+		vi.doUnmock("@etheriatimes/server/utils/process/execAsync");
 		vi.unstubAllGlobals();
 		vi.restoreAllMocks();
 	});
@@ -94,7 +94,7 @@ describe("update check", () => {
 				updateAvailable: true,
 			});
 			expect(fetchMock).toHaveBeenCalledWith(
-				"https://api.github.com/repos/skygenesisenterprise/zenthcloud/releases?per_page=100",
+				"https://api.github.com/repos/skygenesisenterprise/etheriatimes/releases?per_page=100",
 				expect.objectContaining({ method: "GET" }),
 			);
 		});
@@ -254,7 +254,7 @@ describe("update check", () => {
 
 			const result = checkReleaseAssets([
 				{ name: "install.sh" },
-				{ name: "install-zenthcloud.sh" },
+				{ name: "install-etheriatimes.sh" },
 			]);
 			expect(result.available).toBe(true);
 			expect(result.reason).toBeNull();
@@ -496,27 +496,27 @@ describe("update check", () => {
 				.fn()
 				.mockResolvedValueOnce({ stdout: "service\n", stderr: "" })
 				.mockResolvedValueOnce({ stdout: "", stderr: "" });
-			vi.doMock("@zenthcloud/server/utils/process/execAsync", () => ({
+			vi.doMock("@etheriatimes/server/utils/process/execAsync", () => ({
 				execAsync,
 				execAsyncRemote: vi.fn(),
 			}));
 
 			vi.resetModules();
 			const { reloadDockerResource } = await import(
-				"@zenthcloud/server/services/settings"
+				"@etheriatimes/server/services/settings"
 			);
 
-			await reloadDockerResource("zenthcloud", undefined, "0.30.7");
+			await reloadDockerResource("etheriatimes", undefined, "0.30.7");
 
 			expect(execAsync).toHaveBeenLastCalledWith(
-				"docker service update --force --image ghcr.io/skygenesisenterprise/zenthcloud:v0.30.7-app zenthcloud",
+				"docker service update --force --image ghcr.io/skygenesisenterprise/etheriatimes:v0.30.7-app etheriatimes",
 			);
 		});
 	});
 
 	it("publishes the self-hosted image on the GitHub Container Registry", async () => {
-		const { ZENTHCLOUD_IMAGE } = await importFresh();
+		const { ETHERIATIMES_IMAGE } = await importFresh();
 
-		expect(ZENTHCLOUD_IMAGE).toBe("ghcr.io/skygenesisenterprise/zenthcloud");
+		expect(ETHERIATIMES_IMAGE).toBe("ghcr.io/skygenesisenterprise/etheriatimes");
 	});
 });

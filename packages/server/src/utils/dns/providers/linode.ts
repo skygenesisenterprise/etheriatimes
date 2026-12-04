@@ -1,4 +1,4 @@
-import type { linodeDnsConfigSchema } from "@zenthcloud/server/db/schema";
+import type { linodeDnsConfigSchema } from "@etheriatimes/server/db/schema";
 import type { z } from "zod";
 import {
 	createDnsHttp,

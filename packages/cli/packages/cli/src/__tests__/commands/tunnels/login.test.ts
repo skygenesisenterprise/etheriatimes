@@ -1,55 +1,55 @@
 import { writeFile } from "node:fs/promises";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { runInTempDir } from "@etheriatimes/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runEtheriatimesd } from "../../../commands/etheriatimesd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/etheriatimesd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runEtheriatimesd: vi.fn(),
 }));
 
 describe("cf tunnels login", () => {
 	runInTempDir();
 
 	beforeEach(() => {
-		vi.stubEnv("ZENTHCLOUD_API_TOKEN", undefined);
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", undefined);
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.stubEnv("ETHERIATIMES_API_TOKEN", undefined);
+		vi.stubEnv("ETHERIATIMES_COMPLIANCE_REGION", undefined);
+		vi.mocked(runEtheriatimesd).mockReset();
+		vi.mocked(runEtheriatimesd).mockResolvedValue(0);
 	});
 
-	it("uses zenthcloudd's FedRAMP login flow for FedRAMP projects", async () => {
-		vi.stubEnv("ZENTHCLOUD_COMPLIANCE_REGION", "fedramp_high");
+	it("uses etheriatimesd's FedRAMP login flow for FedRAMP projects", async () => {
+		vi.stubEnv("ETHERIATIMES_COMPLIANCE_REGION", "fedramp_high");
 
 		const result = await runCf(["tunnels", "login"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runEtheriatimesd).toHaveBeenCalledWith([
 			"tunnel",
 			"login",
 			"--fedramp",
 		]);
 	});
 
-	it("uses dotenv compliance without exposing dotenv credentials to zenthcloudd", async () => {
+	it("uses dotenv compliance without exposing dotenv credentials to etheriatimesd", async () => {
 		await writeFile(
 			".env",
 			[
-				"ZENTHCLOUD_API_TOKEN=file-token",
-				"ZENTHCLOUD_COMPLIANCE_REGION=fedramp_high",
+				"ETHERIATIMES_API_TOKEN=file-token",
+				"ETHERIATIMES_COMPLIANCE_REGION=fedramp_high",
 			].join("\n")
 		);
 		let observedApiToken: string | undefined;
-		vi.mocked(runZenthcloudd).mockImplementationOnce(async () => {
-			observedApiToken = process.env.ZENTHCLOUD_API_TOKEN;
+		vi.mocked(runEtheriatimesd).mockImplementationOnce(async () => {
+			observedApiToken = process.env.ETHERIATIMES_API_TOKEN;
 			return 0;
 		});
 
 		const result = await runCf(["tunnels", "login"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runEtheriatimesd).toHaveBeenCalledWith([
 			"tunnel",
 			"login",
 			"--fedramp",
@@ -57,17 +57,17 @@ describe("cf tunnels login", () => {
 		expect(observedApiToken).toBeUndefined();
 	});
 
-	it("starts zenthcloudd's tunnel login flow", async () => {
+	it("starts etheriatimesd's tunnel login flow", async () => {
 		const result = await runCf(["tunnels", "login"]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith(["tunnel", "login"]);
+		expect(runEtheriatimesd).toHaveBeenCalledWith(["tunnel", "login"]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting etheriatimesd", async () => {
 		await expect(runCf(["tunnels", "login", "--local"])).rejects.toThrow(
 			"--local is not supported by cf tunnels login."
 		);
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runEtheriatimesd).not.toHaveBeenCalled();
 	});
 });

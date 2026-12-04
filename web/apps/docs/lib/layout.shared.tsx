@@ -8,12 +8,12 @@ export function baseOptions(): BaseLayoutProps {
 			title: (
 				<div className="flex items-center gap-2">
 					<Logo />
-					<span>zenthcloud</span>
+					<span>etheriatimes</span>
 				</div>
 			),
-			url: "https://zenthcloud.com",
+			url: "https://etheriatimes.com",
 			children: <NavLinks />,
 		},
-		githubUrl: "https://github.com/skygenesisenterprise/zenthcloud",
+		githubUrl: "https://github.com/skygenesisenterprise/etheriatimes",
 	};
 }

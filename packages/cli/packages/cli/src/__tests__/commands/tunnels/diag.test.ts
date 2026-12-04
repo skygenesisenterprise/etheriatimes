@@ -1,19 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { runZenthcloudd } from "../../../commands/zenthcloudd.js";
+import { runEtheriatimesd } from "../../../commands/etheriatimesd.js";
 import { runCf } from "../../helpers/run-cf.js";
 
-vi.mock("../../../commands/zenthcloudd.js", async (importOriginal) => ({
+vi.mock("../../../commands/etheriatimesd.js", async (importOriginal) => ({
 	...(await importOriginal<Record<string, unknown>>()),
-	runZenthcloudd: vi.fn(),
+	runEtheriatimesd: vi.fn(),
 }));
 
 describe("cf tunnels diag", () => {
 	beforeEach(() => {
-		vi.mocked(runZenthcloudd).mockReset();
-		vi.mocked(runZenthcloudd).mockResolvedValue(0);
+		vi.mocked(runEtheriatimesd).mockReset();
+		vi.mocked(runEtheriatimesd).mockResolvedValue(0);
 	});
 
-	it("forwards targeting and exclusion options in zenthcloudd scope", async () => {
+	it("forwards targeting and exclusion options in etheriatimesd scope", async () => {
 		const result = await runCf([
 			"tunnels",
 			"diag",
@@ -22,13 +22,13 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"etheriatimesd-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 
 		expect(result.exitCode).toBe(0);
-		expect(runZenthcloudd).toHaveBeenCalledWith([
+		expect(runEtheriatimesd).toHaveBeenCalledWith([
 			"tunnel",
 			"diag",
 			"--metrics",
@@ -36,16 +36,16 @@ describe("cf tunnels diag", () => {
 			"--diag-container-id",
 			"connector",
 			"--diag-pod-id",
-			"zenthcloudd-0",
+			"etheriatimesd-0",
 			"--no-diag-logs",
 			"--no-diag-network",
 		]);
 	});
 
-	it("rejects local mode before starting zenthcloudd", async () => {
+	it("rejects local mode before starting etheriatimesd", async () => {
 		await expect(runCf(["tunnels", "diag", "--local"])).rejects.toThrow(
 			"--local is not supported by cf tunnels diag."
 		);
-		expect(runZenthcloudd).not.toHaveBeenCalled();
+		expect(runEtheriatimesd).not.toHaveBeenCalled();
 	});
 });

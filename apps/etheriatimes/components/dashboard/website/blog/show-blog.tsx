@@ -89,7 +89,7 @@ export const ShowBlog = ({ posts, tags, isPending }: ShowBlogProps) => {
 							Blog
 						</CardTitle>
 						<CardDescription>
-							Latest news, updates and articles published on the Notploy website
+							Latest news, updates and articles published on the Etheriatimes website
 						</CardDescription>
 						<CardAction>
 							<HandleBlog />

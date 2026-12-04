@@ -1,7 +1,7 @@
 import {
 	apiCreateNetworkProvider,
 	apiUpdateNetworkProvider,
-} from "@zenthcloud/server/db/schema";
+} from "@etheriatimes/server/db/schema";
 import { describe, expect, it } from "vitest";
 
 const wireguardConfig = {

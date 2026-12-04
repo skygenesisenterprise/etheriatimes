@@ -1,6 +1,6 @@
 import type { IncomingMessage } from "node:http";
-import { db } from "@zenthcloud/server/db";
-import { githubWebhookDelivery } from "@zenthcloud/server/db/schema";
+import { db } from "@etheriatimes/server/db";
+import { githubWebhookDelivery } from "@etheriatimes/server/db/schema";
 import { Webhooks } from "@octokit/webhooks";
 import { and, eq, lt, sql } from "drizzle-orm";
 

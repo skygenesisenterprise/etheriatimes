@@ -123,7 +123,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique Etheriatimes account ID.",
               "type": "string"
             }
           },
@@ -174,7 +174,7 @@ export const tools: readonly Tool[] = [
       body: { mediaTypes: ["application/json"] },
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write"
+          "Etheriatimes DEX Write"
         ]
       },
       responses: {
@@ -219,7 +219,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique Etheriatimes account ID.",
               "type": "string"
             }
           },
@@ -335,8 +335,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "Etheriatimes DEX Write",
+          "Etheriatimes DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

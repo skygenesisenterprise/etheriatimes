@@ -2,7 +2,7 @@ import { join } from "node:path";
 import {
 	createJsonFileStorage,
 	getCfConfigPath,
-} from "@zenthcloud/workers-auth/cf";
+} from "@etheriatimes/workers-auth/cf";
 
 interface TelemetryPreference {
 	enabled: boolean;

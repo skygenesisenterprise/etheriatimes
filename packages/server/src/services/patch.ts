@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
-import { type apiCreatePatch, patch } from "@zenthcloud/server/db/schema";
+import { paths } from "@etheriatimes/server/constants";
+import { db } from "@etheriatimes/server/db";
+import { type apiCreatePatch, patch } from "@etheriatimes/server/db/schema";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";

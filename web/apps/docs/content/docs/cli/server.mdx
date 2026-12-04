@@ -1,75 +1,75 @@
 ---
 title: "Servers"
-description: "Add remote servers over SSH, validate them and read their metrics and services. Generated from the `notploy` command surface."
+description: "Add remote servers over SSH, validate them and read their metrics and services. Generated from the `etheriatimes` command surface."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 Add remote servers over SSH, validate them and read their metrics and services.
 
-`notploy server` exposes **21 commands**. They map one-to-one onto the `server.*` API operations, so anything reachable from the dashboard is reachable from here.
+`etheriatimes server` exposes **21 commands**. They map one-to-one onto the `server.*` API operations, so anything reachable from the dashboard is reachable from here.
 
 <Callout>
-	Run `notploy server --help` to list these commands in your terminal, or
-	`notploy server <command> --help` for a single command.
+	Run `etheriatimes server --help` to list these commands in your terminal, or
+	`etheriatimes server <command> --help` for a single command.
 </Callout>
 
 ## Commands
 
-### `notploy server all`
+### `etheriatimes server all`
 
 Calls `GET /api/trpc/server.all`.
 
 ```bash
-notploy server all [options]
+etheriatimes server all [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server all-for-permissions`
+### `etheriatimes server all-for-permissions`
 
 Calls `GET /api/trpc/server.allForPermissions`.
 
 ```bash
-notploy server all-for-permissions [options]
+etheriatimes server all-for-permissions [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server build-servers`
+### `etheriatimes server build-servers`
 
 Calls `GET /api/trpc/server.buildServers`.
 
 ```bash
-notploy server build-servers [options]
+etheriatimes server build-servers [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server count`
+### `etheriatimes server count`
 
 Calls `GET /api/trpc/server.count`.
 
 ```bash
-notploy server count [options]
+etheriatimes server count [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server create`
+### `etheriatimes server create`
 
 Calls `POST /api/trpc/server.create`.
 
 ```bash
-notploy server create --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
+etheriatimes server create --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -85,12 +85,12 @@ notploy server create --name <value> --description <value> --ipAddress <value> -
 | `--no-enableDockerCleanup` | boolean | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server create-with-password`
+### `etheriatimes server create-with-password`
 
 Calls `POST /api/trpc/server.createWithPassword`.
 
 ```bash
-notploy server create-with-password --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --serverType <value> --sshPassword <value> [options]
+etheriatimes server create-with-password --name <value> --description <value> --ipAddress <value> --port <value> --username <value> --serverType <value> --sshPassword <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -106,12 +106,12 @@ notploy server create-with-password --name <value> --description <value> --ipAdd
 | `--sshPassword <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server get-default-command`
+### `etheriatimes server get-default-command`
 
 Calls `GET /api/trpc/server.getDefaultCommand`.
 
 ```bash
-notploy server get-default-command --serverId <value> [options]
+etheriatimes server get-default-command --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -119,24 +119,24 @@ notploy server get-default-command --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server get-monitoring-workspaces`
+### `etheriatimes server get-monitoring-workspaces`
 
 Calls `GET /api/trpc/server.getMonitoringWorkspaces`.
 
 ```bash
-notploy server get-monitoring-workspaces [options]
+etheriatimes server get-monitoring-workspaces [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server get-server-metrics`
+### `etheriatimes server get-server-metrics`
 
 Calls `GET /api/trpc/server.getServerMetrics`.
 
 ```bash
-notploy server get-server-metrics --url <value> --token <value> --dataPoints <value> [options]
+etheriatimes server get-server-metrics --url <value> --token <value> --dataPoints <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -146,24 +146,24 @@ notploy server get-server-metrics --url <value> --token <value> --dataPoints <va
 | `--dataPoints <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server get-server-time`
+### `etheriatimes server get-server-time`
 
 Calls `GET /api/trpc/server.getServerTime`.
 
 ```bash
-notploy server get-server-time [options]
+etheriatimes server get-server-time [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server get-services`
+### `etheriatimes server get-services`
 
 Calls `GET /api/trpc/server.getServices`.
 
 ```bash
-notploy server get-services --serverId <value> [options]
+etheriatimes server get-services --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -171,12 +171,12 @@ notploy server get-services --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server one`
+### `etheriatimes server one`
 
 Calls `GET /api/trpc/server.one`.
 
 ```bash
-notploy server one --serverId <value> [options]
+etheriatimes server one --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -184,24 +184,24 @@ notploy server one --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server public-ip`
+### `etheriatimes server public-ip`
 
 Calls `GET /api/trpc/server.publicIp`.
 
 ```bash
-notploy server public-ip [options]
+etheriatimes server public-ip [options]
 ```
 
 | Option | Type | Required | Allowed values |
 | --- | --- | --- | --- |
 | `--profile <name>` | string | No | — |
 
-### `notploy server remove`
+### `etheriatimes server remove`
 
 Calls `POST /api/trpc/server.remove`.
 
 ```bash
-notploy server remove --serverId <value> [options]
+etheriatimes server remove --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -209,12 +209,12 @@ notploy server remove --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server security`
+### `etheriatimes server security`
 
 Calls `GET /api/trpc/server.security`.
 
 ```bash
-notploy server security --serverId <value> [options]
+etheriatimes server security --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -222,12 +222,12 @@ notploy server security --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server setup`
+### `etheriatimes server setup`
 
 Calls `POST /api/trpc/server.setup`.
 
 ```bash
-notploy server setup --serverId <value> [options]
+etheriatimes server setup --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -235,12 +235,12 @@ notploy server setup --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server setup-monitoring`
+### `etheriatimes server setup-monitoring`
 
 Calls `POST /api/trpc/server.setupMonitoring`.
 
 ```bash
-notploy server setup-monitoring --serverId <value> --metricsConfig <json> [options]
+etheriatimes server setup-monitoring --serverId <value> --metricsConfig <json> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -249,12 +249,12 @@ notploy server setup-monitoring --serverId <value> --metricsConfig <json> [optio
 | `--metricsConfig <json>` | object | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server update`
+### `etheriatimes server update`
 
 Calls `POST /api/trpc/server.update`.
 
 ```bash
-notploy server update --name <value> --description <value> --serverId <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
+etheriatimes server update --name <value> --description <value> --serverId <value> --ipAddress <value> --port <value> --username <value> --sshKeyId <value> --serverType <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -272,12 +272,12 @@ notploy server update --name <value> --description <value> --serverId <value> --
 | `--command <value>` | string | No | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server update-builds-concurrency`
+### `etheriatimes server update-builds-concurrency`
 
 Calls `POST /api/trpc/server.updateBuildsConcurrency`.
 
 ```bash
-notploy server update-builds-concurrency --serverId <value> --buildsConcurrency <value> [options]
+etheriatimes server update-builds-concurrency --serverId <value> --buildsConcurrency <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -286,12 +286,12 @@ notploy server update-builds-concurrency --serverId <value> --buildsConcurrency 
 | `--buildsConcurrency <value>` | number | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server validate`
+### `etheriatimes server validate`
 
 Calls `GET /api/trpc/server.validate`.
 
 ```bash
-notploy server validate --serverId <value> [options]
+etheriatimes server validate --serverId <value> [options]
 ```
 
 | Option | Type | Required | Allowed values |
@@ -299,12 +299,12 @@ notploy server validate --serverId <value> [options]
 | `--serverId <value>` | string | Yes | — |
 | `--profile <name>` | string | No | — |
 
-### `notploy server with-sshkey`
+### `etheriatimes server with-sshkey`
 
 Calls `GET /api/trpc/server.withSSHKey`.
 
 ```bash
-notploy server with-sshkey [options]
+etheriatimes server with-sshkey [options]
 ```
 
 | Option | Type | Required | Allowed values |

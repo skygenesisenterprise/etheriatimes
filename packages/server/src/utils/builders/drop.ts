@@ -1,9 +1,9 @@
 import fs from "node:fs/promises";
 import path, { join } from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import type { Application } from "@zenthcloud/server/services/application";
-import { findServerById } from "@zenthcloud/server/services/server";
-import { readValidDirectory } from "@zenthcloud/server/wss/utils";
+import { paths } from "@etheriatimes/server/constants";
+import type { Application } from "@etheriatimes/server/services/application";
+import { findServerById } from "@etheriatimes/server/services/server";
+import { readValidDirectory } from "@etheriatimes/server/wss/utils";
 import AdmZip from "adm-zip";
 import { Client, type SFTPWrapper } from "ssh2";
 import {

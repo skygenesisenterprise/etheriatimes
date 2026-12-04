@@ -117,7 +117,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.create"
+            "com.etheriatimes.edge.worker.queue.create"
           ]
         }
       },
@@ -216,7 +216,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.delete"
+            "com.etheriatimes.edge.worker.queue.delete"
           ]
         }
       },
@@ -323,7 +323,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.update"
+            "com.etheriatimes.edge.worker.queue.update"
           ]
         }
       },
@@ -444,7 +444,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.read"
+            "com.etheriatimes.edge.worker.queue.read"
           ]
         }
       },
@@ -583,7 +583,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.edge.worker.queue.list"
+            "com.etheriatimes.edge.worker.queue.list"
           ]
         }
       },

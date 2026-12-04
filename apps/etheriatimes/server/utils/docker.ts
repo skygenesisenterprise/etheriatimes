@@ -1,4 +1,4 @@
-import { execAsync } from "@zenthcloud/server";
+import { execAsync } from "@etheriatimes/server";
 
 /** Returns if the current operating system is Windows Subsystem for Linux (WSL). */
 export const isWSL = async () => {

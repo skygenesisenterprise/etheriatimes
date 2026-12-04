@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Script to replace zenthcloud, discord, and zenthcloud references with zenthcloud
+# Script to replace etheriatimes, discord, and etheriatimes references with etheriatimes
 
 set -euo pipefail
 
-REPO_ROOT="/home/liam/Bureau/enterprise/zenthcloud"
+REPO_ROOT="/home/liam/Bureau/enterprise/etheriatimes"
 cd "$REPO_ROOT"
 
 # Files to exclude
@@ -53,40 +53,40 @@ replace_in_files() {
     done <<< "$files"
 }
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "ZENTHCLOUD" "ZENTHCLOUD"
-replace_in_files "zenthcloud" "zenthcloud"
+# Replace etheriatimes with etheriatimes
+replace_in_files "etheriatimes" "etheriatimes"
+replace_in_files "ETHERIATIMES" "ETHERIATIMES"
+replace_in_files "etheriatimes" "etheriatimes"
 
-# Replace zenthcloud with zenthcloud
-replace_in_files "zenthcloud" "zenthcloud"
-replace_in_files "Notploy" "Zenthcloud"
-replace_in_files "NOTPLOY" "ZENTHCLOUD"
+# Replace etheriatimes with etheriatimes
+replace_in_files "etheriatimes" "etheriatimes"
+replace_in_files "Etheriatimes" "Etheriatimes"
+replace_in_files "ETHERIATIMES" "ETHERIATIMES"
 
 # Replace discord references (but be careful with URLs)
 # We'll handle URLs separately
 
-# Replace discord webhook URLs with zenthcloud equivalents
-replace_in_files "discord.gg/GUkDugVh34" "zenthcloud.com/community"
-replace_in_files "discord.com/api/webhooks" "zenthcloud.com/api/webhooks"
+# Replace discord webhook URLs with etheriatimes equivalents
+replace_in_files "discord.gg/GUkDugVh34" "etheriatimes.com/community"
+replace_in_files "discord.com/api/webhooks" "etheriatimes.com/api/webhooks"
 
-# Replace discord notification type with zenthcloud
-replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("zenthcloud")'
-replace_in_files 'type: z.literal("discord")' 'type: z.literal("zenthcloud")'
+# Replace discord notification type with etheriatimes
+replace_in_files 'notificationType: z.literal("discord")' 'notificationType: z.literal("etheriatimes")'
+replace_in_files 'type: z.literal("discord")' 'type: z.literal("etheriatimes")'
 
 # Replace discord table references
-replace_in_files 'discord: true,' 'zenthcloud: true,'
-replace_in_files 'discordId' 'zenthcloudId'
+replace_in_files 'discord: true,' 'etheriatimes: true,'
+replace_in_files 'discordId' 'etheriatimesId'
 
 # Replace package names
-replace_in_files "@zenthcloud/server" "@zenthcloud/server"
-replace_in_files "@zenthcloud/status" "@zenthcloud/status"
+replace_in_files "@etheriatimes/server" "@etheriatimes/server"
+replace_in_files "@etheriatimes/status" "@etheriatimes/status"
 
 # Replace directory names in comments
-replace_in_files "apps/astron" "apps/zenthcloud"
+replace_in_files "apps/astron" "apps/etheriatimes"
 
 # Replace in Docker image names
-replace_in_files "skygenesisenterprise/zenthcloud" "skygenesisenterprise/zenthcloud"
+replace_in_files "skygenesisenterprise/etheriatimes" "skygenesisenterprise/etheriatimes"
 
 echo ""
 echo "Replacement complete!"

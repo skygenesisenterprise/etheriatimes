@@ -21,8 +21,8 @@ import { tunnel_tunnel_connections_response } from "./outputs.js";
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_connections_cleanup",
-    title: "Clean up Zenthcloud Tunnel connections",
-    description: "Removes a connection (aka Zenthcloud Tunnel Connector) from a Zenthcloud Tunnel independently of its current state. If no connector id (client_id) is provided all connectors will be removed. We recommend running this command after rotating tokens.\n\nConfirm with the user before calling this tool. This operation removes Zenthcloud Tunnel connections.\n\nDELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections",
+    title: "Clean up Etheriatimes Tunnel connections",
+    description: "Removes a connection (aka Etheriatimes Tunnel Connector) from a Etheriatimes Tunnel independently of its current state. If no connector id (client_id) is provided all connectors will be removed. We recommend running this command after rotating tokens.\n\nConfirm with the user before calling this tool. This operation removes Etheriatimes Tunnel connections.\n\nDELETE /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections",
     inputSchema: {
       type: "object",
       properties: {
@@ -30,7 +30,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Etheriatimes account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -49,7 +49,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "client_id": {
-              "description": "UUID of the Zenthcloud Tunnel connector.",
+              "description": "UUID of the Etheriatimes Tunnel connector.",
               "format": "uuid",
               "type": "string"
             }
@@ -75,7 +75,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": false,
-      "title": "Clean up Zenthcloud Tunnel connections"
+      "title": "Clean up Etheriatimes Tunnel connections"
     },
     [OPERATION]: {
       method: "DELETE",
@@ -86,9 +86,9 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connector: zenthcloudd Write",
-          "Zenthcloud Tunnel Write"
+          "Etheriatimes One Connectors Write",
+          "Etheriatimes One Connector: etheriatimesd Write",
+          "Etheriatimes Tunnel Write"
         ]
       },
       responses: {
@@ -118,8 +118,8 @@ export const tools: readonly Tool[] = [
   },
   {
     name: "tunnels_connections_list",
-    title: "List Zenthcloud Tunnel connections",
-    description: "Lists the connections for a Zenthcloud Tunnel, including connector IDs, zenthcloudd versions, and Zenthcloud locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections",
+    title: "List Etheriatimes Tunnel connections",
+    description: "Lists the connections for a Etheriatimes Tunnel, including connector IDs, etheriatimesd versions, and Etheriatimes locations.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/connections",
     inputSchema: {
       type: "object",
       properties: {
@@ -127,7 +127,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Etheriatimes account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -167,7 +167,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "List Zenthcloud Tunnel connections"
+      "title": "List Etheriatimes Tunnel connections"
     },
     [OPERATION]: {
       method: "GET",
@@ -175,12 +175,12 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/connections`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connectors Read",
-          "Zenthcloud One Connector: zenthcloudd Write",
-          "Zenthcloud One Connector: zenthcloudd Read",
-          "Zenthcloud Tunnel Write",
-          "Zenthcloud Tunnel Read"
+          "Etheriatimes One Connectors Write",
+          "Etheriatimes One Connectors Read",
+          "Etheriatimes One Connector: etheriatimesd Write",
+          "Etheriatimes One Connector: etheriatimesd Read",
+          "Etheriatimes Tunnel Write",
+          "Etheriatimes Tunnel Read"
         ]
       },
       responses: {

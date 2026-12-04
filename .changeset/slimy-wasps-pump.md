@@ -1,5 +1,5 @@
 ---
-"@zenthcloud/cli": patch
+"@etheriatimes/cli": patch
 ---
 
 cloud command support

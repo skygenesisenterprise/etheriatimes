@@ -3,40 +3,40 @@
 
 import { OPERATION, type Tool, encodePath } from "../../_/tool.js";
 import {
-  zenthcloud$$pipelines_ConnectionSchema,
-  zenthcloud$$pipelines_FieldType,
-  zenthcloud$$pipelines_JsonFormat,
-  zenthcloud$$pipelines_ListField,
-  zenthcloud$$pipelines_ParquetFormat,
-  zenthcloud$$pipelines_SourceField,
-  zenthcloud$$pipelines_StructField,
-  zenthcloud$$pipelines_TimestampField,
+  etheriatimes$$pipelines_ConnectionSchema,
+  etheriatimes$$pipelines_FieldType,
+  etheriatimes$$pipelines_JsonFormat,
+  etheriatimes$$pipelines_ListField,
+  etheriatimes$$pipelines_ParquetFormat,
+  etheriatimes$$pipelines_SourceField,
+  etheriatimes$$pipelines_StructField,
+  etheriatimes$$pipelines_TimestampField,
 } from "../outputs.js";
 import {
-  zenthcloud$$pipelines_ConnectionSchema as zenthcloud$$pipelines_ConnectionSchema$,
-  zenthcloud$$pipelines_FieldType as zenthcloud$$pipelines_FieldType$,
-  zenthcloud$$pipelines_JsonFormat as zenthcloud$$pipelines_JsonFormat$,
-  zenthcloud$$pipelines_ListField as zenthcloud$$pipelines_ListField$,
-  zenthcloud$$pipelines_ParquetFormat as zenthcloud$$pipelines_ParquetFormat$,
-  zenthcloud$$pipelines_SourceField as zenthcloud$$pipelines_SourceField$,
-  zenthcloud$$pipelines_StructField as zenthcloud$$pipelines_StructField$,
-  zenthcloud$$pipelines_TimestampField as zenthcloud$$pipelines_TimestampField$,
+  etheriatimes$$pipelines_ConnectionSchema as etheriatimes$$pipelines_ConnectionSchema$,
+  etheriatimes$$pipelines_FieldType as etheriatimes$$pipelines_FieldType$,
+  etheriatimes$$pipelines_JsonFormat as etheriatimes$$pipelines_JsonFormat$,
+  etheriatimes$$pipelines_ListField as etheriatimes$$pipelines_ListField$,
+  etheriatimes$$pipelines_ParquetFormat as etheriatimes$$pipelines_ParquetFormat$,
+  etheriatimes$$pipelines_SourceField as etheriatimes$$pipelines_SourceField$,
+  etheriatimes$$pipelines_StructField as etheriatimes$$pipelines_StructField$,
+  etheriatimes$$pipelines_TimestampField as etheriatimes$$pipelines_TimestampField$,
 } from "../schemas.js";
 import {
-  zenthcloud$$pipelines_SinkFormat,
-  zenthcloud$$pipelines_SinkJsonFormat,
-  zenthcloud$$pipelines_SinkParquetFormat,
-  zenthcloud$$pipelines_r2Table,
-  zenthcloud$$pipelines_r2TablePublic,
-  zenthcloud$$pipelines_r2_data_catalogTable,
-  zenthcloud$$pipelines_r2_data_catalogTablePublic,
+  etheriatimes$$pipelines_SinkFormat,
+  etheriatimes$$pipelines_SinkJsonFormat,
+  etheriatimes$$pipelines_SinkParquetFormat,
+  etheriatimes$$pipelines_r2Table,
+  etheriatimes$$pipelines_r2TablePublic,
+  etheriatimes$$pipelines_r2_data_catalogTable,
+  etheriatimes$$pipelines_r2_data_catalogTablePublic,
 } from "./outputs.js";
 import {
-  zenthcloud$$pipelines_SinkFormat as zenthcloud$$pipelines_SinkFormat$,
-  zenthcloud$$pipelines_SinkJsonFormat as zenthcloud$$pipelines_SinkJsonFormat$,
-  zenthcloud$$pipelines_SinkParquetFormat as zenthcloud$$pipelines_SinkParquetFormat$,
-  zenthcloud$$pipelines_r2Table as zenthcloud$$pipelines_r2Table$,
-  zenthcloud$$pipelines_r2_data_catalogTable as zenthcloud$$pipelines_r2_data_catalogTable$,
+  etheriatimes$$pipelines_SinkFormat as etheriatimes$$pipelines_SinkFormat$,
+  etheriatimes$$pipelines_SinkJsonFormat as etheriatimes$$pipelines_SinkJsonFormat$,
+  etheriatimes$$pipelines_SinkParquetFormat as etheriatimes$$pipelines_SinkParquetFormat$,
+  etheriatimes$$pipelines_r2Table as etheriatimes$$pipelines_r2Table$,
+  etheriatimes$$pipelines_r2_data_catalogTable as etheriatimes$$pipelines_r2_data_catalogTable$,
 } from "./schemas.js";
 
 /**
@@ -56,15 +56,15 @@ export const tools: readonly Tool[] = [
               "description": "Defines the configuration of the R2 Sink.",
               "oneOf": [
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2Table"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2Table"
                 },
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTable"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTable"
                 }
               ]
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat",
+              "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat",
               "description": "Defines the output data format of a sink."
             },
             "name": {
@@ -72,7 +72,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema",
+              "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema",
               "description": "Defines the schema of the events in the data stream."
             },
             "type": {
@@ -110,19 +110,19 @@ export const tools: readonly Tool[] = [
       ],
       additionalProperties: false,
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema$,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType$,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat$,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField$,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat$,
-        "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat$,
-        "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat$,
-        "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat$,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField$,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField$,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField$,
-        "zenthcloud-pipelines_r2Table": zenthcloud$$pipelines_r2Table$,
-        "zenthcloud-pipelines_r2_data_catalogTable": zenthcloud$$pipelines_r2_data_catalogTable$,
+        "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema$,
+        "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType$,
+        "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat$,
+        "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField$,
+        "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat$,
+        "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat$,
+        "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat$,
+        "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat$,
+        "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField$,
+        "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField$,
+        "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField$,
+        "etheriatimes-pipelines_r2Table": etheriatimes$$pipelines_r2Table$,
+        "etheriatimes-pipelines_r2_data_catalogTable": etheriatimes$$pipelines_r2_data_catalogTable$,
       },
     },
     outputSchema: {
@@ -132,10 +132,10 @@ export const tools: readonly Tool[] = [
             "config": {
               "oneOf": [
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2Table"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2Table"
                 },
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTable"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTable"
                 }
               ]
             },
@@ -144,7 +144,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+              "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
             },
             "id": {
               "type": "string"
@@ -157,7 +157,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
             },
             "type": {
               "enum": [
@@ -187,19 +187,19 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-        "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-        "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-        "zenthcloud-pipelines_r2Table": zenthcloud$$pipelines_r2Table,
-        "zenthcloud-pipelines_r2_data_catalogTable": zenthcloud$$pipelines_r2_data_catalogTable,
+        "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+        "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+        "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+        "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+        "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+        "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+        "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+        "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+        "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+        "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+        "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+        "etheriatimes-pipelines_r2Table": etheriatimes$$pipelines_r2Table,
+        "etheriatimes-pipelines_r2_data_catalogTable": etheriatimes$$pipelines_r2_data_catalogTable,
       },
     },
     annotations: {
@@ -234,10 +234,10 @@ export const tools: readonly Tool[] = [
                   "config": {
                     "oneOf": [
                       {
-                        "$ref": "#/$defs/zenthcloud-pipelines_r2Table"
+                        "$ref": "#/$defs/etheriatimes-pipelines_r2Table"
                       },
                       {
-                        "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTable"
+                        "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTable"
                       }
                     ]
                   },
@@ -246,7 +246,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+                    "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
                   },
                   "id": {
                     "type": "string"
@@ -259,7 +259,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
                   },
                   "type": {
                     "enum": [
@@ -292,19 +292,19 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-          "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-          "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-          "zenthcloud-pipelines_r2Table": zenthcloud$$pipelines_r2Table,
-          "zenthcloud-pipelines_r2_data_catalogTable": zenthcloud$$pipelines_r2_data_catalogTable,
+          "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+          "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+          "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+          "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+          "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+          "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+          "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+          "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+          "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+          "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+          "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+          "etheriatimes-pipelines_r2Table": etheriatimes$$pipelines_r2Table,
+          "etheriatimes-pipelines_r2_data_catalogTable": etheriatimes$$pipelines_r2_data_catalogTable,
         },
       },
     },
@@ -434,10 +434,10 @@ export const tools: readonly Tool[] = [
             "config": {
               "oneOf": [
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2TablePublic"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2TablePublic"
                 },
                 {
-                  "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTablePublic"
+                  "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTablePublic"
                 }
               ]
             },
@@ -446,7 +446,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "format": {
-              "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+              "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
             },
             "id": {
               "type": "string"
@@ -459,7 +459,7 @@ export const tools: readonly Tool[] = [
               "type": "string"
             },
             "schema": {
-              "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+              "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
             },
             "type": {
               "enum": [
@@ -489,19 +489,19 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-        "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-        "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-        "zenthcloud-pipelines_r2TablePublic": zenthcloud$$pipelines_r2TablePublic,
-        "zenthcloud-pipelines_r2_data_catalogTablePublic": zenthcloud$$pipelines_r2_data_catalogTablePublic,
+        "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+        "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+        "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+        "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+        "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+        "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+        "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+        "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+        "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+        "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+        "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+        "etheriatimes-pipelines_r2TablePublic": etheriatimes$$pipelines_r2TablePublic,
+        "etheriatimes-pipelines_r2_data_catalogTablePublic": etheriatimes$$pipelines_r2_data_catalogTablePublic,
       },
     },
     annotations: {
@@ -536,10 +536,10 @@ export const tools: readonly Tool[] = [
                   "config": {
                     "oneOf": [
                       {
-                        "$ref": "#/$defs/zenthcloud-pipelines_r2TablePublic"
+                        "$ref": "#/$defs/etheriatimes-pipelines_r2TablePublic"
                       },
                       {
-                        "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTablePublic"
+                        "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTablePublic"
                       }
                     ]
                   },
@@ -548,7 +548,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "format": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+                    "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
                   },
                   "id": {
                     "type": "string"
@@ -561,7 +561,7 @@ export const tools: readonly Tool[] = [
                     "type": "string"
                   },
                   "schema": {
-                    "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                    "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
                   },
                   "type": {
                     "enum": [
@@ -594,19 +594,19 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-          "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-          "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-          "zenthcloud-pipelines_r2TablePublic": zenthcloud$$pipelines_r2TablePublic,
-          "zenthcloud-pipelines_r2_data_catalogTablePublic": zenthcloud$$pipelines_r2_data_catalogTablePublic,
+          "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+          "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+          "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+          "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+          "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+          "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+          "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+          "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+          "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+          "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+          "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+          "etheriatimes-pipelines_r2TablePublic": etheriatimes$$pipelines_r2TablePublic,
+          "etheriatimes-pipelines_r2_data_catalogTablePublic": etheriatimes$$pipelines_r2_data_catalogTablePublic,
         },
       },
     },
@@ -682,10 +682,10 @@ export const tools: readonly Tool[] = [
               "config": {
                 "oneOf": [
                   {
-                    "$ref": "#/$defs/zenthcloud-pipelines_r2TablePublic"
+                    "$ref": "#/$defs/etheriatimes-pipelines_r2TablePublic"
                   },
                   {
-                    "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTablePublic"
+                    "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTablePublic"
                   }
                 ]
               },
@@ -694,7 +694,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "format": {
-                "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+                "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
               },
               "id": {
                 "type": "string"
@@ -707,7 +707,7 @@ export const tools: readonly Tool[] = [
                 "type": "string"
               },
               "schema": {
-                "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
               },
               "type": {
                 "enum": [
@@ -763,19 +763,19 @@ export const tools: readonly Tool[] = [
       ],
       "type": "object",
       $defs: {
-        "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-        "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-        "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-        "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-        "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-        "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-        "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-        "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-        "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-        "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-        "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-        "zenthcloud-pipelines_r2TablePublic": zenthcloud$$pipelines_r2TablePublic,
-        "zenthcloud-pipelines_r2_data_catalogTablePublic": zenthcloud$$pipelines_r2_data_catalogTablePublic,
+        "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+        "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+        "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+        "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+        "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+        "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+        "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+        "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+        "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+        "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+        "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+        "etheriatimes-pipelines_r2TablePublic": etheriatimes$$pipelines_r2TablePublic,
+        "etheriatimes-pipelines_r2_data_catalogTablePublic": etheriatimes$$pipelines_r2_data_catalogTablePublic,
       },
     },
     annotations: {
@@ -819,10 +819,10 @@ export const tools: readonly Tool[] = [
                     "config": {
                       "oneOf": [
                         {
-                          "$ref": "#/$defs/zenthcloud-pipelines_r2TablePublic"
+                          "$ref": "#/$defs/etheriatimes-pipelines_r2TablePublic"
                         },
                         {
-                          "$ref": "#/$defs/zenthcloud-pipelines_r2_data_catalogTablePublic"
+                          "$ref": "#/$defs/etheriatimes-pipelines_r2_data_catalogTablePublic"
                         }
                       ]
                     },
@@ -831,7 +831,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "format": {
-                      "$ref": "#/$defs/zenthcloud-pipelines_SinkFormat"
+                      "$ref": "#/$defs/etheriatimes-pipelines_SinkFormat"
                     },
                     "id": {
                       "type": "string"
@@ -844,7 +844,7 @@ export const tools: readonly Tool[] = [
                       "type": "string"
                     },
                     "schema": {
-                      "$ref": "#/$defs/zenthcloud-pipelines_ConnectionSchema"
+                      "$ref": "#/$defs/etheriatimes-pipelines_ConnectionSchema"
                     },
                     "type": {
                       "enum": [
@@ -903,19 +903,19 @@ export const tools: readonly Tool[] = [
           "4XX": null
         },
         $defs: {
-          "zenthcloud-pipelines_ConnectionSchema": zenthcloud$$pipelines_ConnectionSchema,
-          "zenthcloud-pipelines_FieldType": zenthcloud$$pipelines_FieldType,
-          "zenthcloud-pipelines_JsonFormat": zenthcloud$$pipelines_JsonFormat,
-          "zenthcloud-pipelines_ListField": zenthcloud$$pipelines_ListField,
-          "zenthcloud-pipelines_ParquetFormat": zenthcloud$$pipelines_ParquetFormat,
-          "zenthcloud-pipelines_SinkFormat": zenthcloud$$pipelines_SinkFormat,
-          "zenthcloud-pipelines_SinkJsonFormat": zenthcloud$$pipelines_SinkJsonFormat,
-          "zenthcloud-pipelines_SinkParquetFormat": zenthcloud$$pipelines_SinkParquetFormat,
-          "zenthcloud-pipelines_SourceField": zenthcloud$$pipelines_SourceField,
-          "zenthcloud-pipelines_StructField": zenthcloud$$pipelines_StructField,
-          "zenthcloud-pipelines_TimestampField": zenthcloud$$pipelines_TimestampField,
-          "zenthcloud-pipelines_r2TablePublic": zenthcloud$$pipelines_r2TablePublic,
-          "zenthcloud-pipelines_r2_data_catalogTablePublic": zenthcloud$$pipelines_r2_data_catalogTablePublic,
+          "etheriatimes-pipelines_ConnectionSchema": etheriatimes$$pipelines_ConnectionSchema,
+          "etheriatimes-pipelines_FieldType": etheriatimes$$pipelines_FieldType,
+          "etheriatimes-pipelines_JsonFormat": etheriatimes$$pipelines_JsonFormat,
+          "etheriatimes-pipelines_ListField": etheriatimes$$pipelines_ListField,
+          "etheriatimes-pipelines_ParquetFormat": etheriatimes$$pipelines_ParquetFormat,
+          "etheriatimes-pipelines_SinkFormat": etheriatimes$$pipelines_SinkFormat,
+          "etheriatimes-pipelines_SinkJsonFormat": etheriatimes$$pipelines_SinkJsonFormat,
+          "etheriatimes-pipelines_SinkParquetFormat": etheriatimes$$pipelines_SinkParquetFormat,
+          "etheriatimes-pipelines_SourceField": etheriatimes$$pipelines_SourceField,
+          "etheriatimes-pipelines_StructField": etheriatimes$$pipelines_StructField,
+          "etheriatimes-pipelines_TimestampField": etheriatimes$$pipelines_TimestampField,
+          "etheriatimes-pipelines_r2TablePublic": etheriatimes$$pipelines_r2TablePublic,
+          "etheriatimes-pipelines_r2_data_catalogTablePublic": etheriatimes$$pipelines_r2_data_catalogTablePublic,
         },
       },
     },

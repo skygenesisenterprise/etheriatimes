@@ -4,27 +4,27 @@
 import type { JSONObject } from "@modelcontextprotocol/server";
 
 /**
- * The schema of `zenthcloud-pipelines_SinkFormat`.
+ * The schema of `etheriatimes-pipelines_SinkFormat`.
  */
-export const zenthcloud$$pipelines_SinkFormat: JSONObject = {
+export const etheriatimes$$pipelines_SinkFormat: JSONObject = {
   "description": "Defines the output data format of a sink.",
   "oneOf": [
     {
-      "$ref": "#/$defs/zenthcloud-pipelines_SinkJsonFormat"
+      "$ref": "#/$defs/etheriatimes-pipelines_SinkJsonFormat"
     },
     {
-      "$ref": "#/$defs/zenthcloud-pipelines_SinkParquetFormat"
+      "$ref": "#/$defs/etheriatimes-pipelines_SinkParquetFormat"
     }
   ]
 };
 
 /**
- * The schema of `zenthcloud-pipelines_SinkJsonFormat`.
+ * The schema of `etheriatimes-pipelines_SinkJsonFormat`.
  */
-export const zenthcloud$$pipelines_SinkJsonFormat: JSONObject = {
+export const etheriatimes$$pipelines_SinkJsonFormat: JSONObject = {
   "allOf": [
     {
-      "$ref": "#/$defs/zenthcloud-pipelines_JsonFormat"
+      "$ref": "#/$defs/etheriatimes-pipelines_JsonFormat"
     },
     {
       "properties": {
@@ -54,12 +54,12 @@ export const zenthcloud$$pipelines_SinkJsonFormat: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_SinkParquetFormat`.
+ * The schema of `etheriatimes-pipelines_SinkParquetFormat`.
  */
-export const zenthcloud$$pipelines_SinkParquetFormat: JSONObject = {
+export const etheriatimes$$pipelines_SinkParquetFormat: JSONObject = {
   "allOf": [
     {
-      "$ref": "#/$defs/zenthcloud-pipelines_ParquetFormat"
+      "$ref": "#/$defs/etheriatimes-pipelines_ParquetFormat"
     },
     {
       "properties": {
@@ -80,13 +80,13 @@ export const zenthcloud$$pipelines_SinkParquetFormat: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_r2Table`.
+ * The schema of `etheriatimes-pipelines_r2Table`.
  */
-export const zenthcloud$$pipelines_r2Table: JSONObject = {
+export const etheriatimes$$pipelines_r2Table: JSONObject = {
   "description": "R2 Sink",
   "properties": {
     "account_id": {
-      "description": "Zenthcloud Account ID for the bucket",
+      "description": "Etheriatimes Account ID for the bucket",
       "type": "string"
     },
     "bucket": {
@@ -96,11 +96,11 @@ export const zenthcloud$$pipelines_r2Table: JSONObject = {
     "credentials": {
       "properties": {
         "access_key_id": {
-          "description": "Zenthcloud Account ID for the bucket",
+          "description": "Etheriatimes Account ID for the bucket",
           "type": "string"
         },
         "secret_access_key": {
-          "description": "Zenthcloud Account ID for the bucket",
+          "description": "Etheriatimes Account ID for the bucket",
           "type": "string"
         }
       },
@@ -180,13 +180,13 @@ export const zenthcloud$$pipelines_r2Table: JSONObject = {
 };
 
 /**
- * The schema of `zenthcloud-pipelines_r2_data_catalogTable`.
+ * The schema of `etheriatimes-pipelines_r2_data_catalogTable`.
  */
-export const zenthcloud$$pipelines_r2_data_catalogTable: JSONObject = {
+export const etheriatimes$$pipelines_r2_data_catalogTable: JSONObject = {
   "description": "R2 Data Catalog Sink",
   "properties": {
     "account_id": {
-      "description": "Zenthcloud Account ID",
+      "description": "Etheriatimes Account ID",
       "type": "string"
     },
     "bucket": {

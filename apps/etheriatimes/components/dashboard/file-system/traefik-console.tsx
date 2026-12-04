@@ -55,7 +55,7 @@ export const TraefikConsole = ({ serverId }: Props) => {
 			<ConsoleHeader
 				icon={GalleryVerticalEnd}
 				title="Traefik Manager"
-				description="Manage ingress, routing and TLS for your Notploy workloads."
+				description="Manage ingress, routing and TLS for your Etheriatimes workloads."
 				status={
 					<div className="flex items-center gap-2 pt-2">
 						<span
@@ -94,7 +94,7 @@ export const TraefikConsole = ({ serverId }: Props) => {
 					<>
 						{overview.data?.status === "unavailable" && (
 							<AlertBlock type="warning">
-								Traefik unavailable. Notploy could not find a running Traefik
+								Traefik unavailable. Etheriatimes could not find a running Traefik
 								container or service on this server. Configured routes below are
 								not confirmed as active.
 							</AlertBlock>
@@ -223,7 +223,7 @@ export const TraefikConsole = ({ serverId }: Props) => {
 							<ConsoleEmpty
 								icon={GalleryVerticalEnd}
 								title="No Traefik data available"
-								description="Notploy did not receive any Traefik configuration for this server."
+								description="Etheriatimes did not receive any Traefik configuration for this server."
 							/>
 						)}
 					</>

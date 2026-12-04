@@ -9,22 +9,22 @@ import {
 	runVolumeBackup,
 	scheduleVolumeBackup,
 	updateVolumeBackup,
-} from "@zenthcloud/server";
-import { db } from "@zenthcloud/server/db";
+} from "@etheriatimes/server";
+import { db } from "@etheriatimes/server/db";
 import {
 	createVolumeBackupSchema,
 	updateVolumeBackupSchema,
 	VOLUME_NAME_MESSAGE,
 	VOLUME_NAME_REGEX,
 	volumeBackups,
-} from "@zenthcloud/server/db/schema";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { checkServicePermissionAndAccess } from "@zenthcloud/server/services/permission";
-import { findServerById } from "@zenthcloud/server/services/server";
+} from "@etheriatimes/server/db/schema";
+import { findDestinationById } from "@etheriatimes/server/services/destination";
+import { checkServicePermissionAndAccess } from "@etheriatimes/server/services/permission";
+import { findServerById } from "@etheriatimes/server/services/server";
 import {
 	execAsyncRemote,
 	execAsyncStream,
-} from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { observable } from "@trpc/server/observable";
 import { desc, eq } from "drizzle-orm";

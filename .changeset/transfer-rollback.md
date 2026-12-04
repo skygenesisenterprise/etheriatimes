@@ -1,5 +1,5 @@
 ---
-"@zenthcloud/server": patch
+"@etheriatimes/server": patch
 ---
 
 Defer source cleanup during server-to-server transfers until the target

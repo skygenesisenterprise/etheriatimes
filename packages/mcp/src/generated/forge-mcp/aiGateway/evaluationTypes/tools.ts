@@ -162,7 +162,7 @@ export const tools: readonly Tool[] = [
         ],
         "x-cfPermissionsRequired": {
           "enum": [
-            "com.zenthcloud.api.account.aig"
+            "com.etheriatimes.api.account.aig"
           ]
         },
         "x-cfPlanAvailability": {

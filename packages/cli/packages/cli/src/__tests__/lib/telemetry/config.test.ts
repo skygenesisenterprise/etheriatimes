@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { getGlobalConfigPath } from "@zenthcloud/workers-utils";
-import { runInTempDir } from "@zenthcloud/workers-utils/test-helpers";
+import { getGlobalConfigPath } from "@etheriatimes/workers-utils";
+import { runInTempDir } from "@etheriatimes/workers-utils/test-helpers";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { readState, updateState } from "../../../lib/state.js";
 import {

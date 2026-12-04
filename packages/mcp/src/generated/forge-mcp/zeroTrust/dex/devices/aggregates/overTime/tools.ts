@@ -27,7 +27,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Unique Zenthcloud account ID.",
+              "description": "Unique Etheriatimes account ID.",
               "type": "string"
             }
           },
@@ -40,7 +40,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "colo": {
-              "description": "Zenthcloud colo airport code.",
+              "description": "Etheriatimes colo airport code.",
               "type": "string"
             },
             "device_id": {
@@ -97,8 +97,8 @@ export const tools: readonly Tool[] = [
       ],
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud DEX Write",
-          "Zenthcloud DEX Read",
+          "Etheriatimes DEX Write",
+          "Etheriatimes DEX Read",
           "Zero Trust Report",
           "Zero Trust Read"
         ]

@@ -1,14 +1,14 @@
-import { validateRequest } from "@zenthcloud/server/lib/auth";
+import { validateRequest } from "@etheriatimes/server/lib/auth";
 import {
 	findOnboardingOrganizationById,
 	findUserOrganizationMembership,
 	readOnboardingStatus,
-} from "@zenthcloud/server/services/onboarding";
+} from "@etheriatimes/server/services/onboarding";
 import {
 	CREATE_ACCOUNT_PATH,
 	LOGIN_PATH,
 	resolveWorkspaceAccess,
-} from "@zenthcloud/server/services/onboarding-paths";
+} from "@etheriatimes/server/services/onboarding-paths";
 import type { GetServerSidePropsContext, GetServerSidePropsResult } from "next";
 
 export interface OrganizationPageProps {

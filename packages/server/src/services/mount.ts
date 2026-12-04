@@ -1,21 +1,21 @@
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
-import { db } from "@zenthcloud/server/db";
+import { paths } from "@etheriatimes/server/constants";
+import { db } from "@etheriatimes/server/db";
 import {
 	type apiCreateMount,
 	mounts,
 	type ServiceType,
-} from "@zenthcloud/server/db/schema";
+} from "@etheriatimes/server/db/schema";
 import {
 	createFile,
 	encodeBase64,
 	getCreateFileCommand,
-} from "@zenthcloud/server/utils/docker/utils";
-import { removeFileOrDirectory } from "@zenthcloud/server/utils/filesystem/directory";
+} from "@etheriatimes/server/utils/docker/utils";
+import { removeFileOrDirectory } from "@etheriatimes/server/utils/filesystem/directory";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server/utils/process/execAsync";
 import { TRPCError } from "@trpc/server";
 import { eq, type SQL, sql } from "drizzle-orm";
 import { quote } from "shell-quote";

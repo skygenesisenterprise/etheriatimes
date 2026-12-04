@@ -15,8 +15,8 @@ import {
 export const tools: readonly Tool[] = [
   {
     name: "tunnels_token_get",
-    title: "Get a Zenthcloud Tunnel token",
-    description: "Retrieves the token used to run zenthcloudd and associate it with a specific Zenthcloud Tunnel. Treat the token as a secret.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token",
+    title: "Get a Etheriatimes Tunnel token",
+    description: "Retrieves the token used to run etheriatimesd and associate it with a specific Etheriatimes Tunnel. Treat the token as a secret.\n\nGET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token",
     inputSchema: {
       type: "object",
       properties: {
@@ -24,7 +24,7 @@ export const tools: readonly Tool[] = [
           "additionalProperties": false,
           "properties": {
             "account_id": {
-              "description": "Zenthcloud account ID",
+              "description": "Etheriatimes account ID",
               "type": "string"
             },
             "tunnel_id": {
@@ -58,7 +58,7 @@ export const tools: readonly Tool[] = [
       "idempotentHint": true,
       "openWorldHint": true,
       "readOnlyHint": true,
-      "title": "Get a Zenthcloud Tunnel token"
+      "title": "Get a Etheriatimes Tunnel token"
     },
     [OPERATION]: {
       method: "GET",
@@ -66,9 +66,9 @@ export const tools: readonly Tool[] = [
       pathOf: encodePath`/accounts/${"account_id"}/cfd_tunnel/${"tunnel_id"}/token`,
       extensions: {
         "x-api-token-group": [
-          "Zenthcloud One Connectors Write",
-          "Zenthcloud One Connector: zenthcloudd Write",
-          "Zenthcloud Tunnel Write"
+          "Etheriatimes One Connectors Write",
+          "Etheriatimes One Connector: etheriatimesd Write",
+          "Etheriatimes Tunnel Write"
         ]
       },
       responses: {

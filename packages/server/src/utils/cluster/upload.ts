@@ -1,12 +1,12 @@
-import { findAllDeploymentsByApplicationId } from "@zenthcloud/server/services/deployment";
+import { findAllDeploymentsByApplicationId } from "@etheriatimes/server/services/deployment";
 import {
 	findRegistryByIdWithCredentials,
 	type Registry,
 	resolveRegistryCredentials,
 	safeDockerLoginCommand,
-} from "@zenthcloud/server/services/registry";
-import { createRollback } from "@zenthcloud/server/services/rollbacks";
-import { registryProviderLabels } from "@zenthcloud/server/utils/registry";
+} from "@etheriatimes/server/services/registry";
+import { createRollback } from "@etheriatimes/server/services/rollbacks";
+import { registryProviderLabels } from "@etheriatimes/server/utils/registry";
 import { quote } from "shell-quote";
 import type { ApplicationNested } from "../builders";
 

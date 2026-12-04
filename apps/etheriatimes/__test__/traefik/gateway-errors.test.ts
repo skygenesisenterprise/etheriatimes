@@ -5,7 +5,7 @@ import {
 	createRouterConfig,
 	type ApplicationNested,
 	type Domain,
-} from "@zenthcloud/server";
+} from "@etheriatimes/server";
 import { describe, expect, test } from "vitest";
 
 const app = {
@@ -46,28 +46,28 @@ describe("buildGatewayErrorsConfig", () => {
 		expect(http?.middlewares?.[GATEWAY_ERRORS_MIDDLEWARE_NAME]).toEqual({
 			errors: {
 				status: ["500-599"],
-				service: "zenthcloud-gateway-errors",
-				query: "/__zenthclouderror?status={status}",
+				service: "etheriatimes-gateway-errors",
+				query: "/__etheriatimeserror?status={status}",
 			},
 		});
-		expect(http?.services?.["zenthcloud-gateway-errors"]).toEqual({
+		expect(http?.services?.["etheriatimes-gateway-errors"]).toEqual({
 			loadBalancer: {
-				servers: [{ url: "http://zenthcloud-gateway-errors:8080" }],
+				servers: [{ url: "http://etheriatimes-gateway-errors:8080" }],
 				passHostHeader: true,
 			},
 		});
-		expect(http?.routers?.["zenthcloud-gateway-errors-web"]).toMatchObject({
+		expect(http?.routers?.["etheriatimes-gateway-errors-web"]).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "zenthcloud-gateway-errors",
+			service: "etheriatimes-gateway-errors",
 			entryPoints: ["web"],
 		});
 		expect(
-			http?.routers?.["zenthcloud-gateway-errors-websecure"],
+			http?.routers?.["etheriatimes-gateway-errors-websecure"],
 		).toMatchObject({
 			rule: "PathPrefix(`/`)",
 			priority: 1,
-			service: "zenthcloud-gateway-errors",
+			service: "etheriatimes-gateway-errors",
 			entryPoints: ["websecure"],
 		});
 	});

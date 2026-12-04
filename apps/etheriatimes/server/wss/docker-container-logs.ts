@@ -3,11 +3,11 @@ import {
 	findServerById,
 	isManagedCloud,
 	validateRequest,
-} from "@zenthcloud/server";
+} from "@etheriatimes/server";
 import {
 	createRedactingLineBuffer,
 	safeErrorMessage,
-} from "@zenthcloud/server/utils/security/redact";
+} from "@etheriatimes/server/utils/security/redact";
 import { spawn } from "node-pty";
 import { Client, type ClientChannel } from "ssh2";
 import { WebSocketServer } from "ws";

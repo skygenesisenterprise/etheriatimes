@@ -1,7 +1,7 @@
 import {
 	prepareEnvironmentVariables,
 	prepareEnvironmentVariablesForShell,
-} from "@zenthcloud/server/index";
+} from "@etheriatimes/server/index";
 import { describe, expect, it } from "vitest";
 
 const projectEnv = `

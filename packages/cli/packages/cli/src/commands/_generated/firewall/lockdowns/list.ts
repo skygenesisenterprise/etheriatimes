@@ -106,7 +106,7 @@ const command: CommandModule<CommonYargsOptions, Args> = {
 					formatDryRun({
 						command: "cf firewall lockdowns list",
 						method: "GET",
-						url: `https://github.com/skygenesisenterprise/zenthcloud${argv.zone ?? argv.zoneId ?? "<zone>"}/firewall/lockdowns`,
+						url: `https://github.com/skygenesisenterprise/etheriatimes${argv.zone ?? argv.zoneId ?? "<zone>"}/firewall/lockdowns`,
 						pathParams: {
 							"zone-id": String(argv.zone ?? argv["zone-id"] ?? ""),
 						},

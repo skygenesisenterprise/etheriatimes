@@ -1,15 +1,15 @@
 import path from "node:path";
-import { paths } from "@zenthcloud/server/constants";
+import { paths } from "@etheriatimes/server/constants";
 import {
 	createDeploymentVolumeBackup,
 	updateDeploymentStatus,
-} from "@zenthcloud/server/services/deployment";
-import { findDestinationById } from "@zenthcloud/server/services/destination";
-import { findVolumeBackupById } from "@zenthcloud/server/services/volume-backups";
+} from "@etheriatimes/server/services/deployment";
+import { findDestinationById } from "@etheriatimes/server/services/destination";
+import { findVolumeBackupById } from "@etheriatimes/server/services/volume-backups";
 import {
 	execAsync,
 	execAsyncRemote,
-} from "@zenthcloud/server/utils/process/execAsync";
+} from "@etheriatimes/server/utils/process/execAsync";
 import { scheduledJobs, scheduleJob } from "node-schedule";
 import { getS3Credentials, normalizeS3Path } from "../backups/utils";
 import { sendVolumeBackupNotifications } from "../notifications/volume-backup";

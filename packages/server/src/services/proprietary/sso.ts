@@ -1,5 +1,5 @@
-import { db } from "@zenthcloud/server/db";
-import { organization } from "@zenthcloud/server/db/schema";
+import { db } from "@etheriatimes/server/db";
+import { organization } from "@etheriatimes/server/db/schema";
 import { eq } from "drizzle-orm";
 
 export const getSSOProviders = async () => {

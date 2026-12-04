@@ -1,4 +1,4 @@
-import { paths } from "@zenthcloud/server/constants";
+import { paths } from "@etheriatimes/server/constants";
 import { relations, sql } from "drizzle-orm";
 import {
 	boolean,

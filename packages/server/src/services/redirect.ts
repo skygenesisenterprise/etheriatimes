@@ -1,10 +1,10 @@
-import { db } from "@zenthcloud/server/db";
-import { type apiCreateRedirect, redirects } from "@zenthcloud/server/db/schema";
+import { db } from "@etheriatimes/server/db";
+import { type apiCreateRedirect, redirects } from "@etheriatimes/server/db/schema";
 import {
 	createRedirectMiddleware,
 	removeRedirectMiddleware,
 	updateRedirectMiddleware,
-} from "@zenthcloud/server/utils/traefik/redirect";
+} from "@etheriatimes/server/utils/traefik/redirect";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import type { z } from "zod";

@@ -1,10 +1,10 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@etheriatimes/server";
 import {
 	addSuffixToAllNetworks,
 	addSuffixToNetworksRoot,
 	addSuffixToServiceNetworks,
 	generateRandomHash,
-} from "@zenthcloud/server";
+} from "@etheriatimes/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -266,13 +266,13 @@ services:
         aliases:
           - app
       backend:
-      zenthcloud-network:
+      etheriatimes-network:
 
   worker:
     image: worker:latest
     networks:
       - backend
-      - zenthcloud-network
+      - etheriatimes-network
 
 networks:
   frontend:
@@ -284,7 +284,7 @@ networks:
     driver_opts:
       com.docker.network.bridge.enable_icc: "true"
 
-  zenthcloud-network:
+  etheriatimes-network:
     driver: bridge
 
 `;
@@ -300,13 +300,13 @@ services:
         aliases:
           - app
       backend-testhash:
-      zenthcloud-network:
+      etheriatimes-network:
 
   worker:
     image: worker:latest
     networks:
       - backend-testhash
-      - zenthcloud-network
+      - etheriatimes-network
 
 networks:
   frontend-testhash:
@@ -318,14 +318,14 @@ networks:
     driver_opts:
       com.docker.network.bridge.enable_icc: "true"
   
-  zenthcloud-network:
+  etheriatimes-network:
     driver: bridge
 
 
   
 `);
 
-test("Expect don't add suffix to zenthcloud-network in compose file with multiple services and complex network configurations", () => {
+test("Expect don't add suffix to etheriatimes-network in compose file with multiple services and complex network configurations", () => {
 	const composeData = parse(composeFile4) as ComposeSpecification;
 
 	const suffix = "testhash";

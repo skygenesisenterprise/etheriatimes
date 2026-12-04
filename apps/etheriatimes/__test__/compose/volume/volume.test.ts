@@ -1,5 +1,5 @@
-import type { ComposeSpecification } from "@zenthcloud/server";
-import { addSuffixToAllVolumes } from "@zenthcloud/server";
+import type { ComposeSpecification } from "@etheriatimes/server";
+import { addSuffixToAllVolumes } from "@etheriatimes/server";
 import { expect, test } from "vitest";
 import { parse } from "yaml";
 
